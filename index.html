@@ -2233,13 +2233,185 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     });
   }
 
-  // ===== RENDER LISTENING / SPEAKING GUIDE STUDY =====
+  // ===== SPEAKING DATA (LISTEN & REPEAT + INTERVIEW + GEMINI LIVE PROMPTS) =====
+  const GEMINI_LIVE_PROMPTS = {
+    "take-an-interview": `TOEFL iBT（2026形式）の Take an Interview の面接官を英語でしてください。日常・大学・研究に関する質問を1問ずつ計4問、準備時間なしで出してください。私が答え終わったら短い相槌だけで次へ進み、4問終わったあとに、①質問に直接答えられていたか ②文法や表現の修正点 ③より自然な言い換え、をまとめてフィードバックしてください。`,
+    "listen-and-repeat": `TOEFL iBT（2026形式）の Listen and Repeat の練習相手をしてください。大学生活や学術場面に関する英語の文を1文ずつ計7文、徐々に長く複雑になるように読み上げてください。私が復唱したら、一語一句あっていたか（特に冠詞 a/the、複数形の -s、前置詞、時制の抜けがないか）だけ短く指摘して次の文へ進んでください。`
+  };
+
+  const LR_SENTENCES = [
+    // Short to medium
+    { id: "lr1", text: "Please leave your lab coat on the hook near the entrance.", focus: "the hook / near the entrance" },
+    { id: "lr2", text: "The seminar room has been moved to the third floor.", focus: "has been moved / the third floor" },
+    { id: "lr3", text: "Students must submit their safety forms before Friday afternoon.", focus: "their safety forms / before Friday" },
+    { id: "lr4", text: "A brief orientation will begin right after the morning lecture.", focus: "A brief orientation / the morning lecture" },
+    { id: "lr5", text: "You can borrow a spare adapter from the reception desk.", focus: "a spare adapter / the reception desk" },
+    { id: "lr6", text: "The library will close two hours earlier than usual tonight.", focus: "two hours earlier than usual" },
+    { id: "lr7", text: "Please check your university email for the updated schedule.", focus: "your university email / the updated schedule" },
+    { id: "lr8", text: "All equipment should be turned off when the experiment ends.", focus: "should be turned off / the experiment ends" },
+    // Medium to long
+    { id: "lr9", text: "If you need an extension on the report, please contact your advisor by Wednesday.", focus: "an extension on the report / by Wednesday" },
+    { id: "lr10", text: "The guest speaker will discuss recent advances in low-temperature measurement techniques.", focus: "recent advances in / measurement techniques" },
+    { id: "lr11", text: "Because the main elevator is under maintenance, please use the stairs at the back.", focus: "under maintenance / the stairs at the back" },
+    { id: "lr12", text: "We ask all visitors to silence their phones before entering the auditorium.", focus: "all visitors / their phones / the auditorium" },
+    { id: "lr13", text: "A copy of the presentation slides will be uploaded to the course website tomorrow.", focus: "A copy of / the presentation slides / the course website" },
+    { id: "lr14", text: "Students who registered late may be placed on a waiting list for the workshop.", focus: "who registered late / a waiting list for" },
+    { id: "lr15", text: "The committee will announce the scholarship recipients at the end of next month.", focus: "the scholarship recipients / at the end of" },
+    { id: "lr16", text: "Make sure that every figure in your draft includes clearly labeled axes and units.", focus: "every figure in / clearly labeled axes and units" },
+    // Longer / complex
+    { id: "lr17", text: "Although the weather forecast predicts heavy rain, the campus tour will proceed as planned.", focus: "predicts heavy rain / proceed as planned" },
+    { id: "lr18", text: "Before running the simulation on the shared cluster, please verify the memory limit in your script.", focus: "on the shared cluster / the memory limit in" },
+    { id: "lr19", text: "Anyone interested in applying for the summer research fellowship should attend the information session.", focus: "applying for the / the information session" },
+    { id: "lr20", text: "The museum will host a special exhibition featuring historical instruments from the nineteenth century.", focus: "a special exhibition / historical instruments / the nineteenth century" },
+    { id: "lr21", text: "While online lectures offer greater flexibility, many students still prefer asking questions in person.", focus: "offer greater flexibility / asking questions in person" },
+    { id: "lr22", text: "Due to an unexpected power outage last night, several computing nodes had to be restarted this morning.", focus: "an unexpected power outage / several computing nodes / had to be restarted" },
+    { id: "lr23", text: "Researchers found that even a slight change in temperature can significantly alter the material's conductivity.", focus: "a slight change in / significantly alter / the material's conductivity" },
+    { id: "lr24", text: "If the online submission portal displays an error message, please send your files directly to the coordinator.", focus: "displays an error message / directly to the coordinator" },
+    { id: "lr25", text: "Students planning to present a poster at the conference must submit an abstract no later than April tenth.", focus: "present a poster at / submit an abstract / no later than" },
+    { id: "lr26", text: "The new study lounge on the second floor provides quiet seating as well as power outlets at every desk.", focus: "on the second floor / as well as / at every desk" },
+    { id: "lr27", text: "In order to avoid delays during registration, please bring both your student identification card and your confirmation number.", focus: "In order to avoid delays / both your ... and your ..." },
+    { id: "lr28", text: "After reviewing the initial measurements, the team realized that the detector needed to be recalibrated before continuing.", focus: "the initial measurements / needed to be recalibrated" }
+  ];
+
+  const INTERVIEW_QUESTIONS = [
+    "What is one habit that helps you stay focused when you have a busy week?",
+    "Do you prefer studying alone in a quiet space or working with others in a group? Why?",
+    "Tell me about a recent project or topic you found surprisingly interesting.",
+    "When you face a difficult problem in your studies, what is the first step you usually take?",
+    "If your university could improve one campus facility, what would you suggest and why?",
+    "Do you think attending lectures in person is more effective than watching recordings online?",
+    "Describe a skill outside your main field that you would like to learn in the future.",
+    "How do you usually balance long-term research or study goals with short-term deadlines?",
+    "Tell me about a time when explaining an idea to someone else helped you understand it better.",
+    "What kind of environment makes you feel most creative or productive?",
+    "Do you think students should be encouraged to use AI tools in their coursework? Why or why not?",
+    "What advice would you give to a new student who is just starting at your university?",
+    "Preferring mornings or evenings—which time of day works best for your heaviest tasks, and why?",
+    "Tell me about an academic event, talk, or workshop that left a strong impression on you.",
+    "If you had an extra free day with no deadlines, how would you spend it?",
+    "What do you think is the biggest benefit of collaborating with people from different backgrounds?"
+  ];
+
+  const LR_MISSED_KEY = "toefl_lr_missed_v1";
+  let lrMissedSet = new Set(JSON.parse(localStorage.getItem(LR_MISSED_KEY) || "[]"));
+  function saveLrMissed() { localStorage.setItem(LR_MISSED_KEY, JSON.stringify([...lrMissedSet])); }
+
+  let lrState = {
+    mode: "random", // random | missed
+    accent: "random", // random | en-US | en-GB | en-AU
+    rate: 1.0,
+    items: [],
+    idx: 0,
+    revealed: false,
+    playedVoice: "",
+    done: false,
+    okCount: 0,
+    recording: false,
+    audioUrl: null
+  };
+
+  let ivState = {
+    questions: [],
+    idx: 0,
+    sec: 45,
+    accent: "random",
+    recording: false,
+    audioUrl: null
+  };
+
+  let activeMediaRecorder = null;
+  let activeAudioChunks = [];
+
+  function speakWithAccent(text, accentPref = "random", rate = 1.0) {
+    if (!("speechSynthesis" in window)) {
+      showToast("音声読み上げに未対応のブラウザです");
+      return "";
+    }
+    window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices();
+    const targets = accentPref === "random" ? ["en-US", "en-GB", "en-AU"] : [accentPref];
+    const chosenLang = targets[Math.floor(Math.random() * targets.length)];
+    const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(chosenLang.toLowerCase()));
+    const fallbackEn = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    const pool = matching.length ? matching : fallbackEn;
+    const voice = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : chosenLang;
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+    return voice ? `${voice.name} (${voice.lang})` : chosenLang;
+  }
+
+  async function toggleMicRecording(targetState, rerenderFn) {
+    if (targetState.recording && activeMediaRecorder) {
+      activeMediaRecorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast("この環境ではブラウザ録音に対応していません");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      activeAudioChunks = [];
+      activeMediaRecorder = new MediaRecorder(stream);
+      activeMediaRecorder.ondataavailable = e => { if (e.data.size > 0) activeAudioChunks.push(e.data); };
+      activeMediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(activeAudioChunks, { type: activeMediaRecorder.mimeType || "audio/webm" });
+        if (targetState.audioUrl) URL.revokeObjectURL(targetState.audioUrl);
+        targetState.audioUrl = URL.createObjectURL(blob);
+        targetState.recording = false;
+        rerenderFn();
+      };
+      targetState.recording = true;
+      activeMediaRecorder.start();
+      rerenderFn();
+    } catch {
+      showToast("マイクの許可が必要です");
+    }
+  }
+
+  function initLrSession(mode = lrState.mode) {
+    lrState.mode = mode;
+    const pool = mode === "missed" ? LR_SENTENCES.filter(s => lrMissedSet.has(s.id)) : LR_SENTENCES;
+    lrState.items = shuffle(pool).slice(0, 7);
+    lrState.idx = 0;
+    lrState.revealed = false;
+    lrState.playedVoice = "";
+    lrState.done = lrState.items.length === 0;
+    lrState.okCount = 0;
+    lrState.audioUrl = null;
+  }
+
+  function initInterviewSession() {
+    stopTimer();
+    ivState.questions = shuffle(INTERVIEW_QUESTIONS).slice(0, 4);
+    ivState.idx = 0;
+    ivState.sec = 45;
+    ivState.audioUrl = null;
+  }
+
+  // ===== RENDER LISTENING / SPEAKING STUDY =====
   function renderSkillGuideStudy() {
     const info = findFormat(state.activeFormat);
     const fmt = info.format;
+
+    if (fmt.id === "listen-and-repeat") {
+      if (!lrState.items.length && !lrState.done) initLrSession("random");
+      renderListenRepeatTrainer(info);
+      return;
+    }
+    if (fmt.id === "take-an-interview") {
+      if (!ivState.questions.length) initInterviewSession();
+      renderInterviewTrainer(info);
+      return;
+    }
+
     const guide = SKILL_GUIDES[fmt.id];
     const d = fmt.details;
-
     appRoot.innerHTML = `
       <div class="study-header">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -2252,9 +2424,7 @@ Sora: In-person seminars are much better because spontaneous discussions after t
       <div class="grid-2">
         <div class="card">
           <h2>${guide.title}</h2>
-          <ol class="guide-list">
-            ${guide.steps.map(s => `<li>${s}</li>`).join("")}
-          </ol>
+          <ol class="guide-list">${guide.steps.map(s => `<li>${s}</li>`).join("")}</ol>
           <h3>振り返りチェックポイント</h3>
           <ul class="checklist">
             ${guide.checklist.map((c, i) => `<li><input type="checkbox" id="g-${i}"><label for="g-${i}">${c}</label></li>`).join("")}
@@ -2271,6 +2441,210 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     `;
     document.getElementById("btn-back").addEventListener("click", () => { state.activeFormat = null; render(); });
     document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
+  }
+
+  function renderListenRepeatTrainer(info) {
+    const fmt = info.format;
+    const total = lrState.items.length;
+    const missedCount = lrMissedSet.size;
+    const item = lrState.items[lrState.idx];
+
+    appRoot.innerHTML = `
+      <div class="study-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="back-btn" id="btn-back" type="button">← ${info.sec.title}一覧へ</button>
+          <strong style="font-size:1.02rem;">${fmt.name}</strong>
+          <button class="btn btn-sm" id="btn-inline-detail" type="button">📄 詳細・公式ソース</button>
+        </div>
+      </div>
+
+      <div class="bs-wrap">
+        <div class="fc-top">
+          <div class="subtabs" id="lr-mode-pills">
+            <button class="pill-btn ${lrState.mode === 'random' ? 'active' : ''}" data-lrm="random">🎲 ランダム7文</button>
+            <button class="pill-btn ${lrState.mode === 'missed' ? 'active' : ''}" data-lrm="missed">😅 崩れた文 (${missedCount})</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="lr-accent" class="prompt-select" style="padding:5px 8px;font-size:0.8rem;">
+              <option value="random" ${lrState.accent === 'random' ? 'selected' : ''}>🎲 声質ランダム(米/英/豪)</option>
+              <option value="en-US" ${lrState.accent === 'en-US' ? 'selected' : ''}>🇺🇸 US英語</option>
+              <option value="en-GB" ${lrState.accent === 'en-GB' ? 'selected' : ''}>🇬🇧 UK英語</option>
+              <option value="en-AU" ${lrState.accent === 'en-AU' ? 'selected' : ''}>🇦🇺 AU英語</option>
+            </select>
+            <select id="lr-rate" class="prompt-select" style="padding:5px 8px;font-size:0.8rem;">
+              <option value="0.9" ${lrState.rate === 0.9 ? 'selected' : ''}>速度 0.9x</option>
+              <option value="1" ${lrState.rate === 1 ? 'selected' : ''}>速度 1.0x</option>
+              <option value="1.1" ${lrState.rate === 1.1 ? 'selected' : ''}>速度 1.1x</option>
+            </select>
+          </div>
+        </div>
+
+        ${lrState.done ? `
+          <div class="card" style="text-align:center;padding:26px 18px;">
+            <h2 style="justify-content:center;">${total ? `🎉 ${total}文クリア！（正確に言えた：${lrState.okCount} / ${total}）` : '🎉 崩れた文はすべて解消しました！'}</h2>
+            <p class="muted">本命の仕上げは週1〜2回、ETS公式の付属音声で耳慣らししてください。</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <button class="btn btn-primary" id="lr-next-set" type="button">🎲 次のランダム7文</button>
+              ${missedCount > 0 ? `<button class="btn" id="lr-go-missed" type="button">😅 崩れた文だけ復習 (${missedCount})</button>` : ""}
+            </div>
+          </div>
+        ` : `
+          <div class="fc-top">
+            <span class="muted">${lrState.idx + 1} / ${total} 文目</span>
+            <span class="muted">${lrState.playedVoice ? '声質: ' + lrState.playedVoice : '① まずスクリプトを見ずに音声再生'}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.round((lrState.idx / total) * 100)}%;"></div></div>
+
+          <div class="card">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <button class="btn btn-primary" id="lr-play" type="button" style="flex:1;padding:12px;">🔊 音声を聞く（1回勝負）</button>
+              <button class="btn ${lrState.recording ? 'btn-red-sheet active' : ''}" id="lr-rec" type="button" style="padding:12px;">${lrState.recording ? '⏹ 録音停止' : '🎙️ 復唱を録音'}</button>
+            </div>
+
+            ${lrState.audioUrl ? `<div style="margin-bottom:12px;"><div class="muted" style="margin-bottom:4px;">自分の復唱を聞き直す：</div><audio controls src="${lrState.audioUrl}" style="width:100%;height:38px;"></audio></div>` : ""}
+
+            ${lrState.revealed ? `
+              <div class="model-box" style="font-family:inherit;margin-bottom:12px;">
+                <div style="font-size:1.05rem;font-weight:700;color:var(--text);">${item.text}</div>
+                <div class="muted" style="margin-top:6px;">⚠️ 落ちやすい箇所：<strong>${item.focus}</strong></div>
+              </div>
+              <div class="fc-actions" style="margin-top:10px;">
+                <button class="fc-btn-again" id="lr-miss" type="button">😅 抜けた／崩れた</button>
+                <button class="fc-btn-know" id="lr-ok" type="button">✅ 正確に言えた</button>
+              </div>
+            ` : `
+              <button class="btn" id="lr-reveal" type="button" style="width:100%;padding:12px;">👁️ スクリプトを表示して照合する</button>
+            `}
+          </div>
+        `}
+
+        <div class="card">
+          <h2>
+            <span>🤖 Gemini Live 用プロンプト（復唱の練習相手）</span>
+            <button class="btn btn-sm btn-green" id="lr-copy-gemini" type="button">📋 コピー</button>
+          </h2>
+          <div class="prompt-text" style="margin-bottom:8px;font-size:0.84rem;">${GEMINI_LIVE_PROMPTS["listen-and-repeat"]}</div>
+          <a class="source-link" href="${ETS_LINKS.afterJan2026.url}" target="_blank" rel="noopener noreferrer">🔗 本命用：ETS公式 2026年以降対応 音声・練習問題</a>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-back").addEventListener("click", () => { state.activeFormat = null; render(); });
+    document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
+    document.querySelectorAll("#lr-mode-pills .pill-btn").forEach(b => {
+      b.addEventListener("click", () => { initLrSession(b.dataset.lrm); renderListenRepeatTrainer(info); });
+    });
+    document.getElementById("lr-accent").addEventListener("change", e => { lrState.accent = e.target.value; });
+    document.getElementById("lr-rate").addEventListener("change", e => { lrState.rate = Number(e.target.value); });
+    document.getElementById("lr-copy-gemini").addEventListener("click", () => {
+      navigator.clipboard.writeText(GEMINI_LIVE_PROMPTS["listen-and-repeat"]).then(() => showToast("Gemini Live用プロンプトをコピーしました！"));
+    });
+
+    if (lrState.done) {
+      document.getElementById("lr-next-set").addEventListener("click", () => { initLrSession("random"); renderListenRepeatTrainer(info); });
+      const gm = document.getElementById("lr-go-missed");
+      if (gm) gm.addEventListener("click", () => { initLrSession("missed"); renderListenRepeatTrainer(info); });
+    } else {
+      document.getElementById("lr-play").addEventListener("click", () => {
+        lrState.playedVoice = speakWithAccent(item.text, lrState.accent, lrState.rate);
+        renderListenRepeatTrainer(info);
+      });
+      document.getElementById("lr-rec").addEventListener("click", () => toggleMicRecording(lrState, () => renderListenRepeatTrainer(info)));
+      if (!lrState.revealed) {
+        document.getElementById("lr-reveal").addEventListener("click", () => { lrState.revealed = true; renderListenRepeatTrainer(info); });
+      } else {
+        document.getElementById("lr-miss").addEventListener("click", () => {
+          lrMissedSet.add(item.id); saveLrMissed();
+          lrState.idx += 1; lrState.revealed = false; lrState.audioUrl = null; lrState.playedVoice = "";
+          if (lrState.idx >= total) lrState.done = true;
+          renderListenRepeatTrainer(info);
+        });
+        document.getElementById("lr-ok").addEventListener("click", () => {
+          lrMissedSet.delete(item.id); saveLrMissed();
+          lrState.okCount += 1; lrState.idx += 1; lrState.revealed = false; lrState.audioUrl = null; lrState.playedVoice = "";
+          if (lrState.idx >= total) lrState.done = true;
+          renderListenRepeatTrainer(info);
+        });
+      }
+    }
+  }
+
+  function renderInterviewTrainer(info) {
+    const fmt = info.format;
+    const q = ivState.questions[ivState.idx];
+
+    appRoot.innerHTML = `
+      <div class="study-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="back-btn" id="btn-back" type="button">← ${info.sec.title}一覧へ</button>
+          <strong style="font-size:1.02rem;">${fmt.name}</strong>
+          <button class="btn btn-sm" id="btn-inline-detail" type="button">📄 詳細・公式ソース</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            <span>🤖 Gemini Live 用・模擬面接プロンプト</span>
+            <button class="btn btn-sm btn-green" id="iv-copy-gemini" type="button">📋 コピー</button>
+          </h2>
+          <p class="muted" style="margin-top:-6px;margin-bottom:10px;">このままコピーして Gemini アプリ（Live）に渡すか、そのまま読み上げれば本番形式の4問面接が始まります。</p>
+          <div class="prompt-text" style="font-size:0.86rem;">${GEMINI_LIVE_PROMPTS["take-an-interview"]}</div>
+          <p class="muted" style="margin:0;">💡 声質やアクセント（米・英・豪）を変えたいときは、Gemini アプリ右上のプロフィール → 設定 →「Gemini の音声」から切り替えられます。</p>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>⏱️ アプリ単体・4問即興練習（${ivState.idx + 1} / 4）</span>
+            <button class="btn btn-sm" id="iv-new-4" type="button">🎲 新しい4問</button>
+          </h2>
+          <div class="bs-context" style="font-size:0.98rem;font-weight:600;">${q}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div class="timer-display" id="iv-timer">${formatTime(ivState.sec)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="iv-speak-q" type="button">🔊 質問を聞く</button>
+              <button class="btn btn-sm" id="iv-start-t" type="button">▶ 45秒タイマー</button>
+              <button class="btn btn-sm ${ivState.recording ? 'btn-red-sheet active' : ''}" id="iv-rec" type="button">${ivState.recording ? '⏹ 停止' : '🎙️ 録音'}</button>
+            </div>
+          </div>
+          ${ivState.audioUrl ? `<audio controls src="${ivState.audioUrl}" style="width:100%;height:38px;margin-bottom:12px;"></audio>` : ""}
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button class="btn btn-sm" id="iv-prev" type="button" ${ivState.idx === 0 ? 'disabled style="opacity:0.4;"' : ''}>← 前の質問</button>
+            <button class="btn btn-primary btn-sm" id="iv-next" type="button">${ivState.idx < 3 ? '次の質問へ →' : '新しい4問セットへ'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-back").addEventListener("click", () => { stopTimer(); state.activeFormat = null; render(); });
+    document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
+    document.getElementById("iv-copy-gemini").addEventListener("click", () => {
+      navigator.clipboard.writeText(GEMINI_LIVE_PROMPTS["take-an-interview"]).then(() => showToast("Gemini Live用プロンプトをコピーしました！"));
+    });
+    document.getElementById("iv-new-4").addEventListener("click", () => { initInterviewSession(); renderInterviewTrainer(info); });
+    document.getElementById("iv-speak-q").addEventListener("click", () => speakWithAccent(q, "random", 1.0));
+    document.getElementById("iv-rec").addEventListener("click", () => toggleMicRecording(ivState, () => renderInterviewTrainer(info)));
+    document.getElementById("iv-start-t").addEventListener("click", e => {
+      if (timerInterval) { stopTimer(); e.target.textContent = "▶ 45秒タイマー"; return; }
+      e.target.textContent = "⏸ 停止";
+      timerInterval = setInterval(() => {
+        ivState.sec -= 1;
+        const el = document.getElementById("iv-timer");
+        if (el) {
+          el.textContent = formatTime(ivState.sec);
+          el.classList.toggle("over", ivState.sec < 0);
+        }
+      }, 1000);
+    });
+    document.getElementById("iv-prev").addEventListener("click", () => {
+      if (ivState.idx > 0) { stopTimer(); ivState.idx -= 1; ivState.sec = 45; ivState.audioUrl = null; renderInterviewTrainer(info); }
+    });
+    document.getElementById("iv-next").addEventListener("click", () => {
+      stopTimer();
+      if (ivState.idx < 3) { ivState.idx += 1; ivState.sec = 45; ivState.audioUrl = null; }
+      else initInterviewSession();
+      renderInterviewTrainer(info);
+    });
   }
 
   // Keyboard shortcuts for flashcards
