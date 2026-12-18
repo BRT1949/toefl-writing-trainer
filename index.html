@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="TOEFL Writing" />
-  <title>TOEFL iBT Writing Trainer（2026現行形式）</title>
+  <meta name="apple-mobile-web-app-title" content="TOEFL Trainer" />
+  <title>TOEFL iBT Trainer（2026現行形式）</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -27,7 +27,6 @@
       --rose: #be123c;
       --rose-soft: #fff1f2;
       --red-sheet: #dc2626;
-      --red-sheet-bg: #ef4444;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
@@ -48,14 +47,14 @@
       padding: 12px 20px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .brand h1 { font-size: 1.02rem; margin: 0; letter-spacing: -0.01em; }
     .badge {
       font-size: 0.72rem;
@@ -66,29 +65,30 @@
       color: var(--accent);
       white-space: nowrap;
     }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
-    .tabs {
+    .nav-tabs {
       display: flex;
       gap: 4px;
       background: var(--surface-subtle);
       padding: 4px;
       border-radius: 10px;
-      overflow-x: auto;
-      max-width: 100%;
     }
-    .tab-btn {
+    .nav-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .tab-btn.active {
+    .nav-btn.active {
       background: var(--surface);
       color: var(--text);
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
@@ -96,32 +96,108 @@
 
     main {
       max-width: 1120px;
-      margin: 18px auto 56px;
+      margin: 18px auto 64px;
       padding: 0 16px;
     }
-    .view { display: none; }
-    .view.active { display: block; }
 
-    .top-bar {
+    .section-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-hero h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .section-hero p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .format-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .format-card:hover { border-color: #cbd5e1; }
+    .format-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .format-card h3 { margin: 0; font-size: 1rem; }
+    .format-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .format-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .format-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-subtle);
+    }
+
+    /* Breadcrumb & Study header */
+    .study-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .back-btn:hover { background: var(--surface-subtle); }
+
     .subtabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .pill-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -132,14 +208,36 @@
       border-color: var(--text);
     }
 
+    .cat-filter {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     /* Red sheet button */
     .btn-red-sheet {
       border: 1.5px solid #fca5a5;
       background: #fef2f2;
       color: #b91c1c;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -156,11 +254,11 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.12fr 0.95fr;
+      grid-template-columns: 1.18fr 0.88fr;
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
 
@@ -181,13 +279,9 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .card h3 {
-      font-size: 0.88rem;
-      margin: 14px 0 8px;
-      color: var(--text-muted);
-    }
+    .card h3 { font-size: 0.88rem; margin: 14px 0 8px; color: var(--text-muted); }
 
-    /* Drill list */
+    /* Left/Right Workbook Drill */
     .drill-group { margin-bottom: 16px; }
     .drill-group:last-child { margin-bottom: 0; }
     .drill-group-title {
@@ -200,7 +294,7 @@
     }
     .drill-item {
       display: grid;
-      grid-template-columns: 0.9fr 1.2fr;
+      grid-template-columns: 0.88fr 1.22fr;
       gap: 10px;
       align-items: stretch;
       border: 1px solid var(--border);
@@ -215,23 +309,9 @@
       justify-content: center;
       padding-right: 4px;
     }
-    .drill-ja {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
-    }
-    .drill-hint {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-    .drill-right {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-    }
+    .drill-ja { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .drill-hint { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
+    .drill-right { display: flex; align-items: stretch; gap: 6px; }
     .drill-actions {
       display: flex;
       flex-direction: column;
@@ -263,528 +343,623 @@
       justify-content: center;
       transition: all 0.15s ease;
     }
-    .drill-en {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent-hover);
-      line-height: 1.4;
-    }
-    .drill-ex {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-    @media (max-width: 520px) {
-      .drill-item {
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 8px;
-        padding: 8px 9px;
-      }
-      .drill-ja { font-size: 0.8rem; }
-      .drill-en { font-size: 0.82rem; }
-      .drill-ex { display: none; }
-    }
+    .drill-en { font-size: 0.89rem; font-weight: 700; color: var(--accent-hover); line-height: 1.4; }
+    .drill-ex { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
 
-    /* Red sheet overlay state */
     .red-sheet-on .drill-en-box {
       background: rgba(239, 68, 68, 0.92);
       border: 1px solid #dc2626;
       user-select: none;
     }
     .red-sheet-on .drill-en-box .drill-en,
-    .red-sheet-on .drill-en-box .drill-ex {
-      color: transparent;
-      text-shadow: none;
-    }
+    .red-sheet-on .drill-en-box .drill-ex { color: transparent; }
     .red-sheet-on .drill-en-box::after {
-      content: "🟥 タップして答えを見る";
+      content: "🟥 タップして確認";
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
     }
     .red-sheet-on .drill-en-box.peek {
       background: #fff5f5;
       border: 1px dashed #ef4444;
     }
-    .red-sheet-on .drill-en-box.peek .drill-en {
-      color: #b91c1c;
-    }
-    .red-sheet-on .drill-en-box.peek .drill-ex {
-      color: var(--text-muted);
-    }
-    .red-sheet-on .drill-en-box.peek::after {
-      content: none;
+    .red-sheet-on .drill-en-box.peek .drill-en { color: #b91c1c; }
+    .red-sheet-on .drill-en-box.peek .drill-ex { color: var(--text-muted); }
+    .red-sheet-on .drill-en-box.peek::after { content: none; }
+
+    @media (max-width: 520px) {
+      .drill-item { grid-template-columns: 0.84fr 1.16fr; gap: 8px; padding: 8px 9px; }
+      .drill-ja { font-size: 0.79rem; }
+      .drill-en { font-size: 0.81rem; }
+      .drill-ex { display: none; }
     }
 
-    /* Blueprint steps */
-    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    /* Blueprint & Model */
+    .step-list { display: flex; flex-direction: column; gap: 9px; }
     .step-item {
       border-left: 4px solid var(--accent);
       background: var(--surface-subtle);
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 0 8px 8px 0;
     }
     .step-item.s2 { border-left-color: var(--green); }
     .step-item.s3 { border-left-color: var(--purple); }
     .step-item.s4 { border-left-color: var(--amber); }
-    .step-title { font-weight: 700; font-size: 0.87rem; margin-bottom: 2px; }
-    .step-desc { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+    .step-title { font-weight: 700; font-size: 0.86rem; margin-bottom: 2px; }
+    .step-desc { font-size: 0.81rem; color: var(--text-muted); margin: 0; }
 
-    /* Model answer */
     .model-box {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.95rem;
-      line-height: 1.75;
+      font-size: 0.94rem;
+      line-height: 1.72;
       background: #fcfcfd;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
     }
-    .model-box p { margin: 0 0 11px; }
+    .model-box p { margin: 0 0 10px; }
     .model-box p:last-child { margin-bottom: 0; }
     .hl-1 { background: var(--accent-soft); padding: 1px 4px; border-radius: 4px; }
     .hl-2 { background: var(--green-soft); padding: 1px 4px; border-radius: 4px; }
     .hl-3 { background: var(--purple-soft); padding: 1px 4px; border-radius: 4px; }
     .hl-4 { background: var(--amber-soft); padding: 1px 4px; border-radius: 4px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 0.75rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 0.74rem; }
     .legend span { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
 
-    /* Flashcards (short random session) */
+    /* Flashcards */
     .fc-wrap { max-width: 640px; margin: 0 auto; }
-    .fc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .progress-track { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
     .fc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px 20px;
-      min-height: 265px;
+      min-height: 255px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .fc-card:active { transform: scale(0.99); }
     .fc-card.flipped { border-color: var(--accent); background: #fbfdff; }
-    .fc-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .fc-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      padding: 8px 4px;
-    }
-    .fc-front-ja { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-    .fc-front-hint { font-size: 0.85rem; color: var(--text-muted); }
-    .fc-back-en { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; line-height: 1.45; }
-    .fc-back-ex {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--surface-subtle);
-      padding: 10px 12px;
-      border-radius: 8px;
-      text-align: left;
-      line-height: 1.5;
-    }
+    .fc-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .fc-body { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 8px 4px; }
+    .fc-front-ja { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .fc-front-hint { font-size: 0.84rem; color: var(--text-muted); }
+    .fc-back-en { font-size: 1.18rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; line-height: 1.45; }
+    .fc-back-ex { font-size: 0.84rem; color: var(--text-muted); background: var(--surface-subtle); padding: 10px 12px; border-radius: 8px; text-align: left; }
     .fc-tap-note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; }
-    .fc-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .fc-btn-again, .fc-btn-know {
-      padding: 13px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      padding: 13px 16px; font-size: 0.94rem; font-weight: 700; border-radius: 12px; border: 1px solid transparent; cursor: pointer;
     }
     .fc-btn-again { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
     .fc-btn-know { background: var(--green-soft); color: var(--green); border-color: #99f6e4; }
-    .fc-btn-again:active, .fc-btn-know:active { transform: scale(0.98); }
-    .fc-done-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .fc-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .fc-done-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .fc-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
     /* Buttons */
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
     .btn:hover { background: var(--surface-subtle); }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
-    .btn-green:hover { opacity: 0.92; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     /* Practice UI */
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
-    .timer-display {
-      font-variant-numeric: tabular-nums;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      min-width: 74px;
-    }
+    .timer-display { font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 800; min-width: 74px; }
     .timer-display.warning { color: var(--amber); }
     .timer-display.over { color: var(--rose); }
-    .stat-chip {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      color: var(--text);
-    }
+    .stat-chip { font-size: 0.82rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: var(--surface-subtle); }
     .stat-chip.in-range { background: var(--green-soft); color: var(--green); }
-    select.prompt-select {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      font-weight: 600;
-      background: #fff;
-      color: var(--text);
-      max-width: 100%;
-    }
-    .prompt-text {
-      font-size: 0.91rem;
-      background: var(--surface-subtle);
-      padding: 13px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      white-space: pre-line;
-    }
+    select.prompt-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; background: #fff; max-width: 100%; }
+    .prompt-text { font-size: 0.9rem; background: var(--surface-subtle); padding: 13px 14px; border-radius: 10px; margin-bottom: 12px; white-space: pre-line; }
     .checklist { list-style: none; padding: 0; margin: 0 0 12px; }
-    .checklist li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 0.87rem; }
+    .checklist li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; }
     .checklist input[type="checkbox"] { margin-top: 4px; accent-color: var(--green); width: 17px; height: 17px; flex-shrink: 0; }
     textarea.editor {
-      width: 100%;
-      min-height: 260px;
-      padding: 13px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-      resize: vertical;
-      outline: none;
+      width: 100%; min-height: 250px; padding: 13px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1rem; line-height: 1.65; resize: vertical; outline: none;
     }
-    textarea.editor:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
+    textarea.editor:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
 
-    .toast {
+    /* Modal */
+    .modal-backdrop {
       position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translate(-50%, 10px);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 50;
-      white-space: nowrap;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    .history-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: #fff;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
     }
-    .history-meta {
+    .modal-head {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
     }
+    .modal-head h2 { margin: 0; font-size: 1.1rem; }
+    .modal-close {
+      border: none;
+      background: var(--surface-subtle);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-section { margin-bottom: 14px; }
+    .modal-section h3 { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 6px; }
+    .modal-section ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+    .modal-section li { margin-bottom: 5px; }
+    .source-list { display: flex; flex-direction: column; gap: 6px; }
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    .guide-list { padding-left: 18px; margin: 0; font-size: 0.9rem; }
+    .guide-list li { margin-bottom: 8px; }
+
+    .history-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+    .history-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
     .history-body { font-size: 0.88rem; white-space: pre-wrap; margin: 0; }
     .muted { color: var(--text-muted); font-size: 0.82rem; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 10px);
+      background: var(--text); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 80; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 600px) {
       header { padding: 10px 14px; }
       main { padding: 0 12px; margin-top: 14px; }
-      .card { padding: 15px; }
-      .fc-card { padding: 20px 16px; min-height: 245px; }
-      .fc-front-ja, .fc-back-en { font-size: 1.08rem; }
-      .tab-btn { font-size: 0.8rem; padding: 6px 10px; }
+      .card { padding: 14px; }
+      .nav-btn { font-size: 0.82rem; padding: 6px 11px; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <h1>TOEFL Writing Trainer</h1>
+  <div class="brand" id="brand-home">
+    <h1>TOEFL iBT Trainer</h1>
     <span class="badge">2026現行形式</span>
   </div>
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="drill">📖 ドリル・一覧</button>
-    <button class="tab-btn" data-tab="flashcards">🃏 ランダム5問</button>
-    <button class="tab-btn" data-tab="practice">⏱️ 実戦演習</button>
-    <button class="tab-btn" data-tab="history">🗂️ 履歴</button>
-  </div>
+  <nav class="nav-tabs" id="top-nav">
+    <button class="nav-btn active" data-section="writing">✍️ Writing</button>
+    <button class="nav-btn" data-section="listening">🎧 Listening</button>
+    <button class="nav-btn" data-section="speaking">🗣️ Speaking</button>
+  </nav>
 </header>
 
-<main>
-  <!-- DRILL / STUDY VIEW (DEFAULT) -->
-  <section id="view-drill" class="view active">
-    <div class="top-bar">
-      <div class="subtabs" id="drill-subtabs">
-        <button class="pill-btn active" data-task="email">Write an Email（7分）</button>
-        <button class="pill-btn" data-task="discussion">Academic Discussion（10分）</button>
-      </div>
-      <button class="btn-red-sheet" id="btn-red-sheet" type="button">🟥 赤シートで隠す：OFF</button>
-    </div>
+<main id="app-root"></main>
 
-    <div class="grid-2">
-      <!-- Left: Phrase Drill List -->
-      <div class="card" id="drill-list-card">
-        <h2>
-          <span id="drill-list-title">Write an Email 決まり文句ドリル（10表現）</span>
-          <span class="muted" id="drill-hint-note">一覧で眺める → 慣れたら赤シートON</span>
-        </h2>
-        <div id="drill-list-container"></div>
-      </div>
-
-      <!-- Right: Structure & Model Answer -->
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal">
+    <div class="modal-head">
       <div>
-        <div class="card" id="blueprint-card"></div>
-        <div class="card" id="model-card"></div>
+        <span class="badge" id="modal-section-badge">Writing</span>
+        <h2 id="modal-title" style="margin-top:6px;">形式名</h2>
       </div>
+      <button class="modal-close" id="modal-close" type="button">✕</button>
     </div>
-  </section>
-
-  <!-- FLASHCARDS VIEW (SHORT RANDOM SESSION) -->
-  <section id="view-flashcards" class="view">
-    <div class="fc-wrap">
-      <div class="top-bar" style="margin-bottom:12px;">
-        <div class="subtabs" id="fc-deck-tabs">
-          <button class="pill-btn active" data-deck="all">すべて</button>
-          <button class="pill-btn" data-deck="email">Email</button>
-          <button class="pill-btn" data-deck="discussion">Discussion</button>
-        </div>
-        <div class="subtabs" id="fc-size-tabs">
-          <button class="pill-btn" data-size="3">3問</button>
-          <button class="pill-btn active" data-size="5">5問</button>
-          <button class="pill-btn" data-size="8">8問</button>
-        </div>
-      </div>
-
-      <div class="fc-top">
-        <span class="muted" id="fc-counter">1 / 5 問目</span>
-        <span class="badge" style="background:var(--green-soft);color:var(--green);" id="fc-mastered-badge">累計習得 0 / 18</span>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
-
-      <div class="fc-card" id="fc-card">
-        <div class="fc-meta">
-          <span class="badge" id="fc-category">Email・書き出し</span>
-          <button class="btn btn-sm" id="fc-speak-btn" type="button" title="英語を読み上げ">🔊 発音</button>
-        </div>
-        <div class="fc-body" id="fc-body"></div>
-        <div class="fc-tap-note" id="fc-tap-note">タップ（または Space）で答えを表示</div>
-      </div>
-
-      <div class="fc-actions" id="fc-actions">
-        <button class="fc-btn-again" id="fc-btn-again" type="button">😅 まだ</button>
-        <button class="fc-btn-know" id="fc-btn-know" type="button">✅ 覚えた</button>
-      </div>
-
-      <div class="fc-done-actions" id="fc-done-actions" style="display:none;">
-        <button class="btn btn-primary" id="fc-btn-next-set" type="button" style="padding:12px;font-size:0.95rem;">🔁 次のランダムセットを始める</button>
-        <button class="btn" id="fc-btn-retry-missed" type="button" style="padding:11px;display:none;">😅 今回「まだ」だったカードだけ復習</button>
-      </div>
-
-      <div class="fc-footer">
-        <button class="btn btn-sm" id="fc-btn-new-random" type="button">🎲 別のランダム出題にする</button>
-        <button class="btn btn-sm" id="fc-btn-reset" type="button">累計習得をリセット</button>
-      </div>
-      <p class="muted" style="text-align:center;margin-top:8px;">立ち上げるたびに未習得優先でランダム出題されます（PC: Space=めくる / 1=まだ / 2=覚えた）</p>
+    <div id="modal-body"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn" id="modal-close-btn" type="button">閉じる</button>
+      <button class="btn btn-primary" id="modal-go-study" type="button">📖 この形式を勉強する</button>
     </div>
-  </section>
-
-  <!-- PRACTICE VIEW -->
-  <section id="view-practice" class="view">
-    <div class="toolbar">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <select id="prompt-select" class="prompt-select"></select>
-        <span class="stat-chip" id="word-count-chip">0 words（目安 80〜120）</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div class="timer-display" id="timer-display">07:00</div>
-        <button class="btn btn-primary" id="btn-start">▶ スタート</button>
-        <button class="btn" id="btn-reset">↺ リセット</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h2><span>設問</span><span class="badge" id="prompt-type-badge">Write an Email</span></h2>
-          <div class="prompt-text" id="prompt-body"></div>
-          <h3>必須チェック</h3>
-          <ul class="checklist" id="prompt-checklist"></ul>
-        </div>
-        <div class="card">
-          <h2><span>ヒント（型・フレーズ）</span><button class="btn btn-sm" id="btn-toggle-hint">👁️ 表示する</button></h2>
-          <div id="hint-box" style="display:none;font-size:0.86rem;"></div>
-          <p class="muted" id="hint-closed-msg" style="margin:0;">本番感覚で書くときは閉じたまま。最初は開いて型を見ながら書いてOKです。</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2><span>あなたの答案</span><span class="muted" id="elapsed-label">経過: 0:00</span></h2>
-        <textarea id="editor" class="editor" placeholder="ここに英語で入力してください（タイマーを押すと計測が始まります）..."></textarea>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-green" id="btn-copy-review">📋 添削用にコピー</button>
-            <button class="btn" id="btn-save">💾 ローカル保存</button>
-          </div>
-          <button class="btn btn-sm" id="btn-clear">クリア</button>
-        </div>
-        <p class="muted" style="margin:10px 0 0;">「添削用にコピー」で設問・実測時間・語数・答案を整形コピー → そのままチャットに貼って添削できます。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HISTORY VIEW -->
-  <section id="view-history" class="view">
-    <div class="card">
-      <h2>
-        <span>保存した答案ログ</span>
-        <button class="btn btn-sm" id="btn-clear-history">履歴を全消去</button>
-      </h2>
-      <div id="history-list"></div>
-    </div>
-  </section>
-</main>
+  </div>
+</div>
 
 <div class="toast" id="toast">コピーしました</div>
 
 <script>
-  const PHRASES = [
-    // Email (10)
-    { id: "e1", deck: "email", group: "① 書き出し（用件提示）", cat: "Email・書き出し", ja: "〜の件でご連絡しております。", hint: "どんな相手にも使える万能1文目", en: "I am writing regarding [the upcoming event].", ex: "I am writing regarding the upcoming physics club talk on thin materials." },
-    { id: "e2", deck: "email", group: "① 書き出し（用件提示）", cat: "Email・書き出し", ja: "〜について問い合わせるためご連絡しました。", hint: "質問・確認がメインのとき", en: "I am writing to inquire about [X].", ex: "I am writing to inquire about the availability of the seminar room next Friday." },
-    { id: "e3", deck: "email", group: "② 事情説明・欠席・関心", cat: "Email・欠席理由", ja: "残念ながら〜と予定が重なり、参加できなくなりました。", hint: "overlaps with ... / no longer be able to", en: "Unfortunately, ... now overlaps with ..., so I will no longer be able to attend.", ex: "Unfortunately, the rescheduled time now overlaps with my required lab class, so I will no longer be able to attend." },
-    { id: "e4", deck: "email", group: "② 事情説明・欠席・関心", cat: "Email・事情説明", ja: "予期せぬ予定の重複により、〜する必要があります。", hint: "schedule conflict を使う簡潔表現", en: "Due to an unexpected schedule conflict, I need to [cancel / reschedule].", ex: "Due to an unexpected schedule conflict, I need to reschedule our meeting." },
-    { id: "e5", deck: "email", group: "② 事情説明・欠席・関心", cat: "Email・関心補足", ja: "特に〜を学ぶのを楽しみにしていました。", hint: "looking forward to + -ing", en: "I was especially looking forward to learning how [X works].", ex: "I was especially looking forward to learning how researchers handle delicate samples." },
-    { id: "e6", deck: "email", group: "② 事情説明・欠席・関心", cat: "Email・関心補足", ja: "依然として〜に強い関心があるため、…", hint: "欠席しても意欲があることを伝える", en: "Since I am still very interested in [the topic], ...", ex: "Since I am still very interested in the measurement method, I would love to review the slides." },
-    { id: "e7", deck: "email", group: "③ 丁寧な依頼・代替案", cat: "Email・丁寧な依頼", ja: "〜していただくことは可能でしょうか？", hint: "延長・変更・資料請求すべてに万能", en: "Would it be possible to [動詞の原形]?", ex: "Would it be possible to extend the hold period until next Monday?" },
-    { id: "e8", deck: "email", group: "③ 丁寧な依頼・代替案", cat: "Email・資料確認", ja: "後日、録画やスライドを利用することは可能でしょうか？", hint: "Would ... be available afterward?", en: "Would a recording or the presentation slides be available afterward?", ex: "Would a recording or the presentation slides be available afterward?" },
-    { id: "e9", deck: "email", group: "③ 丁寧な依頼・代替案", cat: "Email・代替案", ja: "難しい場合、他に〜する方法があれば教えてください。", hint: "If not, please let me know if...", en: "If not, please let me know if there is another way to [follow the talk].", ex: "If not, please let me know if there is another way to follow the talk." },
-    { id: "e10", deck: "email", group: "④ 結び（固定フレーズ）", cat: "Email・結び", ja: "お時間とご対応に感謝します。ご返信をお待ちしております。", hint: "毎回そのまま固定でOK", en: "Thank you for your time and help, and I look forward to hearing from you.", ex: "Thank you for your time and help, and I look forward to hearing from you. Best regards," },
+  // ===== OFFICIAL SOURCES =====
+  const ETS_LINKS = {
+    content: { label: "ETS公式：TOEFL iBT 試験の構成（Content）", url: "https://www.ets.org/toefl/test-takers/ibt/about/content.html" },
+    prepare: { label: "ETS公式：無料サンプル・対策教材（Prepare）", url: "https://www.ets.org/toefl/test-takers/ibt/prepare.html" },
+    afterJan2026: { label: "ETS公式：2026年1月以降対応 練習問題・音声・採点基準", url: "https://www.ets.org/toefl/teachers-advisors-agents/ibt/teaching/preparing-students.html?version=after-jan-2026" },
+    scores: { label: "ETS公式：1–6 バンドスコア・採点基準の解説", url: "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html" },
+    japan: { label: "ETS Japan：TOEFL iBT 日本語公式案内", url: "https://www.toefl-ibt.jp/test_takers/toefl_ibt/" }
+  };
 
-    // Academic Discussion (8)
-    { id: "d1", deck: "discussion", group: "① 立場表明", cat: "Discussion・立場", ja: "私の見解では、〜すべきである（ただし…という条件で）。", hint: "In my view / provided that", en: "In my view, [subject] should ..., provided that ...", ex: "In my view, universities should allow AI tools, provided that clear guidelines are established." },
-    { id: "d2", deck: "discussion", group: "① 立場表明", cat: "Discussion・立場", ja: "主に〜という理由から、BよりAの方が有効だと強く思う。", hint: "primarily because ...", en: "I strongly believe that [A] is more effective than [B], primarily because ...", ex: "I strongly believe that in-person seminars are more effective than online ones, primarily because spontaneous discussions thrive." },
-    { id: "d3", deck: "discussion", group: "② 他学生への言及（譲歩・同意）", cat: "Discussion・譲歩", ja: "〜という[相手]の懸念は理解できるが、私は〜と考える。", hint: "他学生への言及で一番使いやすい型", en: "While I understand [Name]'s concern that ..., I believe ...", ex: "While I understand Kelly's concern that AI may weaken basic skills, banning it outright is unrealistic." },
-    { id: "d4", deck: "discussion", group: "② 他学生への言及（譲歩・同意）", cat: "Discussion・同意＋追加", ja: "〜という点で[相手]に同意し、さらに〜を付け加えたい。", hint: "agree with ... and add that ...", en: "I agree with [Name] that ..., and I would like to add that ...", ex: "I agree with Sora that face-to-face talks spark ideas, and I would like to add that they build long-term collaborations." },
-    { id: "d5", deck: "discussion", group: "③ 具体例・論理展開", cat: "Discussion・具体例", ja: "例えば〜の場面では、…", hint: "抽象論から具体例へ切り替える合図", en: "For instance, in [a science course / daily life], ...", ex: "For instance, in a physics course, students can use AI to debug simulation code while still deriving equations themselves." },
-    { id: "d6", deck: "discussion", group: "③ 具体例・論理展開", cat: "Discussion・展開", ja: "このアプローチは[利点1]だけでなく、[利点2]ももたらす。", hint: "not only ..., but also ...", en: "This approach not only [benefit 1], but also [benefit 2].", ex: "This approach not only saves valuable class time, but also encourages deeper critical thinking." },
-    { id: "d7", deck: "discussion", group: "③ 具体例・論理展開", cat: "Discussion・反論整理", ja: "〜を全面禁止するのは、現実的でも有益でもない。", hint: "neither A nor B", en: "Banning [X] outright is neither realistic nor helpful.", ex: "Banning these tools outright is neither realistic nor helpful for students' future careers." },
-    { id: "d8", deck: "discussion", group: "④ 結論", cat: "Discussion・結論", ja: "したがって、〜の利点は[反対側]を大きく上回る。", hint: "far outweighs ...", en: "Therefore, the benefits of [X] far outweigh [Y].", ex: "Therefore, teaching responsible AI use prepares students far better than a complete ban." }
-  ];
+  // ===== SECTIONS & FORMATS CATALOG =====
+  const SECTIONS = {
+    writing: {
+      title: "Writing セクション",
+      subtitle: "約23分 ／ 計12問 ／ リニア形式（全受験者共通）／ 1.0–6.0 スコア",
+      formats: [
+        {
+          id: "write-email",
+          name: "Write an Email",
+          priority: "最優先",
+          meta: ["1問", "約7分", "目安 80〜120語", "0–5点採点"],
+          summary: "大学・日常生活の実務シナリオに対し、指定された3つの要件を満たすメールを書く新タスク。課題充足・相手に応じたトーン・構成が鍵。",
+          details: {
+            specs: [
+              "制限時間：約7分（1タスク）",
+              "語数目安：80〜120語程度（短すぎると説明不足で減点、長すぎると時間切れリスク）",
+              "要件：設問に書かれた3つの箇条書き（理由説明・詳細・依頼など）をすべて明確に満たす"
+            ],
+            rubric: [
+              "Communicative Purpose：3つの要件が漏れなく・具体的に書かれているか",
+              "Social Conventions & Register：宛先（教授・編集者・職員・友人）に合った語調・挨拶・結びか",
+              "Language Use & Accuracy：文構造のバリエーション、適切な語彙、文法・スペルの正確さ"
+            ],
+            tips: [
+              "4段構成（挨拶＋用件 → 指示1・2 → 指示3の依頼/代替案 → 結び）を固定すると7分で安定して書き切れる",
+              "宛先が教授・編集者なら formal（Dear Professor ... / Sincerely,）、キャンパス運営なら semi-formal（Dear Jamie, / Best regards,）"
+            ],
+            sources: [ETS_LINKS.afterJan2026, ETS_LINKS.content, ETS_LINKS.scores]
+          }
+        },
+        {
+          id: "academic-discussion",
+          name: "Write for an Academic Discussion",
+          priority: "最優先",
+          meta: ["1問", "約10分", "最低100語（目安110〜150語）", "0–5点採点"],
+          summary: "大学のオンライン掲示板で、教授の問いと学生2名の意見を踏まえ、自分の立場・独自の理由・具体例を述べるタスク。",
+          details: {
+            specs: [
+              "制限時間：約10分（読む時間＋書く時間込み）",
+              "語数：ETS公式指示に「有効な答案は最低100語以上（at least 100 words）」と明記。上限なし、現実的な目標は110〜150語",
+              "形式：教授の質問＋学生2人の投稿を読み、議論に貢献する自分の投稿を書く"
+            ],
+            rubric: [
+              "Relevant & Well-Elaborated：議論に的確に貢献し、理由・具体例が十分に展開されているか",
+              "Syntactic Variety & Word Choice：単調な文の羅列を避け、自然な学術的語彙と複文を使えているか",
+              "Grammatical Control：時間制限下での軽微なタイプミスを除き、文法・語法が安定しているか"
+            ],
+            tips: [
+              "1文目で立場を明言 → 2文目で他学生の意見に言及（譲歩または同意＋追加）→ 3〜4文目で独自の具体例を1つ深く書く",
+              "具体例は大学講義・研究・職場など書き慣れた領域に引き寄せると速く正確になる"
+            ],
+            sources: [ETS_LINKS.afterJan2026, ETS_LINKS.content, ETS_LINKS.scores]
+          }
+        },
+        {
+          id: "build-sentence",
+          name: "Build a Sentence",
+          priority: "基礎固め",
+          meta: ["10問", "目安 約6分", "機械採点（完全一致）"],
+          summary: "会話の文脈に合うように、バラバラに並んだ語句を正しい語順に並べ替えて1文を完成させるタスク。",
+          details: {
+            specs: [
+              "問題数：10問（Writingセクション前半・目安約6分）",
+              "採点：完全一致の機械採点（1問1点、部分点なし）",
+              "出題：1人目の発言に対する返答文や質問文を、提示された語句をドラッグ＆ドロップで組み立てる"
+            ],
+            rubric: [
+              "文脈に合う自然な語順（特に間接疑問文・助動詞・副詞の位置・関係詞節）が1語ミスなく組めるか"
+            ],
+            tips: [
+              "最頻出の落とし穴は「間接疑問文（Do you know where he lives? のように平叙文語順）」「頻度副詞の位置」「前置詞の位置」",
+              "1問30〜35秒ペースでテンポよく処理し、EmailとDiscussionの集中力を温存する"
+            ],
+            sources: [ETS_LINKS.afterJan2026, ETS_LINKS.content, ETS_LINKS.prepare]
+          }
+        }
+      ]
+    },
 
+    listening: {
+      title: "Listening セクション",
+      subtitle: "約29分 ／ 最大47問（ダミー含む）／ 多段階アダプティブ形式 ／ 1.0–6.0 スコア",
+      formats: [
+        {
+          id: "listen-choose-response",
+          name: "Listen and Choose a Response",
+          meta: ["短文応答", "アダプティブ"],
+          summary: "短い発話（1文程度）を聞き、会話として最も自然な返答を選択肢から選ぶタスク。",
+          details: {
+            specs: [
+              "音声：日常・キャンパス場面の短い発話（1回再生）",
+              "設問：最も適切な応答を複数選択肢から選ぶ"
+            ],
+            rubric: [
+              "話者の意図（依頼・提案・断り・確認・皮肉や間接表現）を瞬時に捉えられるか"
+            ],
+            tips: [
+              "単語の一致に引っ張られず「相手が何を求めているか（機能）」で選ぶ",
+              "疑問文の最初の疑問詞（Who / Where / How long / Would you mind...）を聞き落とさない"
+            ],
+            sources: [ETS_LINKS.content, ETS_LINKS.afterJan2026]
+          }
+        },
+        {
+          id: "listen-conversation",
+          name: "Listen to a Conversation",
+          meta: ["2人の会話", "アダプティブ"],
+          summary: "キャンパス内や日常の2人による短い会話を聞き、主旨・詳細・話者の意図に関する設問に答える。",
+          details: {
+            specs: [
+              "音声：学生同士・学生と職員/教授などの短いやり取り",
+              "設問：目的、問題点、解決策、暗黙の意図などを問う選択問題"
+            ],
+            rubric: [
+              "会話の目的と結論（次に何をするか）を正確に追えるか"
+            ],
+            tips: [
+              "冒頭10秒で「誰が何に困っているか」を掴む",
+              "提案に対する相手の反応（賛成／難色／条件付き承諾）に注目"
+            ],
+            sources: [ETS_LINKS.content, ETS_LINKS.afterJan2026]
+          }
+        },
+        {
+          id: "listen-announcement",
+          name: "Listen to an Announcement",
+          meta: ["1人のアナウンス", "アダプティブ"],
+          summary: "大学構内や授業での案内・お知らせを聞き、変更点や聞き手が取るべき行動を把握する。",
+          details: {
+            specs: [
+              "音声：単一話者によるキャンパス・講義関連のアナウンス",
+              "設問：目的、日時・場所の変更、必要な手続きなどを問う"
+            ],
+            rubric: [
+              "実用的な重要情報（期限・変更点・例外条件）を正確に聞き取れるか"
+            ],
+            tips: [
+              "「変更前 vs 変更後」「対象者」「締切・条件」だけ短くメモすると確実"
+            ],
+            sources: [ETS_LINKS.content, ETS_LINKS.afterJan2026]
+          }
+        },
+        {
+          id: "listen-academic-talk",
+          name: "Listen to an Academic Talk",
+          meta: ["ミニ講義", "アダプティブ"],
+          summary: "教授や専門家による短めの学術トークを聞き、主題・具体例の役割・論理構造・推論を問う設問に答える。",
+          details: {
+            specs: [
+              "音声：学術分野の短い講義モノローグ",
+              "設問：メインテーマ、具体例を挙げた理由、話者の態度、推論問題など"
+            ],
+            rubric: [
+              "専門用語の暗記ではなく、話の展開（定義→例→対比→結論）を追えるか"
+            ],
+            tips: [
+              "具体例が出たら「何の主張を裏付けるための例か」を意識して聞く",
+              "However / In contrast / Surprisingly などの転換語の後が設問になりやすい"
+            ],
+            sources: [ETS_LINKS.content, ETS_LINKS.afterJan2026]
+          }
+        }
+      ]
+    },
+
+    speaking: {
+      title: "Speaking セクション",
+      subtitle: "約8分 ／ 計11問 ／ リニア形式（試験の最後）／ 1.0–6.0 スコア",
+      formats: [
+        {
+          id: "listen-and-repeat",
+          name: "Listen and Repeat",
+          priority: "最優先",
+          meta: ["7問", "準備時間なし", "0–5点採点"],
+          summary: "画面の場面を見ながら英文を1回だけ聞き、直後に一語一句そのまま声に出して復唱する新タスク。後半ほど文が長く複雑になる。",
+          details: {
+            specs: [
+              "問題数：7文（1つのキャンパス/学術シナリオに沿って順に長文・複雑化）",
+              "準備時間・メモ：なし（聞いた直後にそのまま復唱）",
+              "音声アクセント：北米だけでなく英・豪・NZ英語も含まれ得る"
+            ],
+            rubric: [
+              "Accuracy & Intelligibility：単語の抜け・言い換えなく正確に再現できたか（冠詞・前置詞・複数形の脱落も減点対象）",
+              "Pronunciation：子音・母音、自然な音の連結（リンキング）の明瞭さ",
+              "Fluency：不自然な詰まりや言い直しなく自然なリズムで言えたか"
+            ],
+            tips: [
+              "単語を1語ずつ覚えるのではなく、意味の塊（主語＋動詞／前置詞句／修飾節）のチャンクで記憶する",
+              "練習時は必ずスクリプトを見ずに録音→スクリプト照合し、「聞こえなかった箇所」と「聞こえたのに復唱で落ちた機能語」を分けて記録する"
+            ],
+            sources: [ETS_LINKS.afterJan2026, ETS_LINKS.content, ETS_LINKS.scores]
+          }
+        },
+        {
+          id: "take-an-interview",
+          name: "Take an Interview",
+          meta: ["4問", "準備時間なし", "即興回答"],
+          summary: "画面上の面接官からの4つの質問（日常・キャンパス・学術経験や意見）に、準備時間なしで自然に答えるタスク。",
+          details: {
+            specs: [
+              "問題数：4問（模擬インタビュー形式）",
+              "準備時間：なし（質問を聞き終えたらすぐ回答）"
+            ],
+            rubric: [
+              "質問に的確に直接答えているか（暗記テンプレートの無理な当てはめは逆効果）",
+              "自然な発話スピード・流暢さ・適切な語彙と文法"
+            ],
+            tips: [
+              "構成はシンプルに「結論（質問への直接回答）→ 理由1つ → 短い具体例」で十分",
+              "詰まったら複雑な表現を狙わず、平易な英語で文を止めずに話し切る方が高スコアになりやすい"
+            ],
+            sources: [ETS_LINKS.afterJan2026, ETS_LINKS.content, ETS_LINKS.scores]
+          }
+        }
+      ]
+    }
+  };
+
+  // ===== COMPREHENSIVE WRITING PHRASE BANKS =====
+  const PHRASE_BANKS = {
+    "write-email": [
+      // 1. 宛名・トーン
+      { id: "em1", group: "① 宛名・トーン", ja: "教授・指導教員への宛名（フォーマル）", hint: "姓＋肩書き", en: "Dear Professor [Last Name],", ex: "Dear Professor Tanaka," },
+      { id: "em2", group: "① 宛名・トーン", ja: "編集者・担当者・役職宛て（名前不明時）", hint: "公式・問い合わせ向け", en: "Dear [Editor / Admissions Committee / Library Staff],", ex: "Dear Editor," },
+      { id: "em3", group: "① 宛名・トーン", ja: "サークル運営・職員・同僚（セミフォーマル）", hint: "ファーストネームまたはフルネーム", en: "Dear [First Name], / Hello [First Name],", ex: "Dear Jamie," },
+
+      // 2. 書き出し・用件提示
+      { id: "em4", group: "② 書き出し・用件提示", ja: "〜の件でご連絡しております。（万能1文目）", hint: "どんな状況にも使える", en: "I am writing regarding [the upcoming event / your recent email].", ex: "I am writing regarding the upcoming physics club talk on very thin materials." },
+      { id: "em5", group: "② 書き出し・用件提示", ja: "〜について問い合わせるためご連絡しました。", hint: "質問・確認が主目的のとき", en: "I am writing to inquire about [X].", ex: "I am writing to inquire about the status of my application." },
+      { id: "em6", group: "② 書き出し・用件提示", ja: "〜をお願いしたくご連絡いたしました。", hint: "依頼・申請が主目的のとき", en: "I am writing to request [an extension / a meeting / permission to ...].", ex: "I am writing to request a short extension on the upcoming lab report." },
+      { id: "em7", group: "② 書き出し・用件提示", ja: "〜についてご報告（お知らせ）するためご連絡しました。", hint: "トラブル報告・状況共有", en: "I am writing to inform you about [an issue with ...] / to let you know that ...", ex: "I am writing to inform you about a technical problem I encountered on the submission form." },
+      { id: "em8", group: "② 書き出し・用件提示", ja: "〜への感謝（評価）をお伝えしたくご連絡しました。", hint: "お礼・感想を最初に述べる指示があるとき", en: "I am writing to express my appreciation for [X] / how much I enjoyed [Y].", ex: "I am writing to express how much I am enjoying your new science magazine." },
+
+      // 3. 予定変更・欠席・キャンセル・締切延長
+      { id: "em9", group: "③ 予定変更・欠席・延長", ja: "残念ながら変更後の時間が〜と重なり、参加できなくなりました。", hint: "overlaps with / no longer be able to", en: "Unfortunately, the rescheduled time now overlaps with [X], so I will no longer be able to attend.", ex: "Unfortunately, the rescheduled time now overlaps with my required laboratory class, so I will no longer be able to attend." },
+      { id: "em10", group: "③ 予定変更・欠席・延長", ja: "予期せぬ予定の重複により、予約をキャンセル／変更する必要があります。", hint: "schedule conflict", en: "Due to an unexpected schedule conflict, I need to [cancel my registration / reschedule our meeting].", ex: "Due to an unexpected schedule conflict, I need to reschedule our advising meeting." },
+      { id: "em11", group: "③ 予定変更・欠席・延長", ja: "〜（学会・出張・体調不良）のため、当日は不在にします。", hint: "out of town / under the weather", en: "I will be away at [a three-day conference] and unable to [pick up the book / attend class] on time.", ex: "I will be away at a three-day workshop in another city and unable to pick up the book before Friday." },
+      { id: "em12", group: "③ 予定変更・欠席・延長", ja: "提出期限／取り置き期間を[日時]まで延長していただくことは可能でしょうか？", hint: "extend the deadline / hold period", en: "Would it be possible to extend the [deadline / hold period] until [day/date]?", ex: "Would it be possible to extend the hold period until next Monday?" },
+      { id: "em13", group: "③ 予定変更・欠席・延長", ja: "もし可能であれば、別の日時に変更していただけますでしょうか？", hint: "reschedule ... to another time", en: "If possible, could we reschedule [the appointment] to a later date?", ex: "If possible, could we reschedule the lab orientation to next week?" },
+
+      // 4. トラブル報告・不具合・謝罪・訂正
+      { id: "em14", group: "④ トラブル・謝罪・訂正", ja: "〜しようとした際、エラーメッセージが表示されました。", hint: "オンラインフォーム・システム不具合", en: "When I tried to [submit the form], an error message appeared.", ex: "When I tried to submit my poems online, an error message popped up right after I clicked submit." },
+      { id: "em15", group: "④ トラブル・謝罪・訂正", ja: "この不具合のため、正しく受理されたか分からずにおります。", hint: "uncertain whether ...", en: "Because of this issue, I am uncertain whether [my submission was received].", ex: "Because of this technical glitch, I am uncertain whether my files went through." },
+      { id: "em16", group: "④ トラブル・謝罪・訂正", ja: "施設・設備の〜に問題があることに気づきました。", hint: "図書館・寮・教室の不備報告", en: "I recently noticed that [the study room heater / printer] is not working properly.", ex: "I recently noticed that the air conditioning in the second-floor study room is not working properly." },
+      { id: "em17", group: "④ トラブル・謝罪・訂正", ja: "直前のご連絡となり、ご迷惑をおかけして申し訳ございません。", hint: "short notice / inconvenience", en: "I apologize for the short notice and any inconvenience this may cause.", ex: "I apologize for the short notice and any inconvenience this may cause." },
+      { id: "em18", group: "④ トラブル・謝罪・訂正", ja: "先日のメールに誤りがありましたので訂正いたします。", hint: "clarify / correct a mistake", en: "I would like to correct a minor error in my previous email regarding [X].", ex: "I would like to correct a minor error in my previous email regarding the meeting room number." },
+
+      // 5. 資料・情報・フィードバック・面談の依頼
+      { id: "em19", group: "⑤ 資料・情報・面談依頼", ja: "後日、録画や発表スライドを利用することは可能でしょうか？", hint: "Would ... be available afterward?", en: "Would a recording or the presentation slides be available afterward?", ex: "Would a recording or the presentation slides be available afterward?" },
+      { id: "em20", group: "⑤ 資料・情報・面談依頼", ja: "〜が無事に届いているか確認していただけますでしょうか？", hint: "confirm whether ...", en: "Could you please confirm whether [my application / files] were successfully received?", ex: "Could you please confirm whether my assignment was successfully received?" },
+      { id: "em21", group: "⑤ 資料・情報・面談依頼", ja: "〜について詳細（日程・要件・費用など）を教えていただけますか？", hint: "provide more details about ...", en: "Could you please provide more details about [the schedule / eligibility requirements]?", ex: "Could you please provide more details about the eligibility requirements for the summer program?" },
+      { id: "em22", group: "⑤ 資料・情報・面談依頼", ja: "〜について相談するため、少しお時間をいただけますでしょうか？", hint: "オフィスアワー・教授への面談依頼", en: "Would you have time to meet briefly during your office hours to discuss [X]?", ex: "Would you have time to meet briefly during your office hours to discuss my research topic?" },
+      { id: "em23", group: "⑤ 資料・情報・面談依頼", ja: "もしよろしければ、〜についてフィードバックをいただけますと幸いです。", hint: "I would greatly appreciate your feedback", en: "I would greatly appreciate any feedback or advice you could share on [X].", ex: "I would greatly appreciate any feedback you could share on my draft proposal." },
+
+      // 6. 提案・改善要望・応募・協力申し出
+      { id: "em24", group: "⑥ 提案・改善・応募", ja: "1つ提案なのですが、〜を検討していただけないでしょうか？", hint: "大学施設・サークルへの改善提案", en: "I would like to suggest that [the library / club] consider [extending evening hours].", ex: "I would like to suggest that the library consider extending its hours during exam week." },
+      { id: "em25", group: "⑥ 提案・改善・応募", ja: "〜を改善すれば、多くの学生にとって大きな助けになります。", hint: "提案のメリットを1文で添える", en: "This change would be especially helpful for students who [have late classes].", ex: "This change would be especially helpful for students who have laboratory classes until 6 p.m." },
+      { id: "em26", group: "⑥ 提案・改善・応募", ja: "〜のボランティア（スタッフ／参加者）として応募したくご連絡しました。", hint: "イベント応募・参加希望", en: "I would be very interested in [volunteering for / participating in] [the event].", ex: "I would be very interested in volunteering for the campus science fair next month." },
+      { id: "em27", group: "⑥ 提案・改善・応募", ja: "もし準備でお手伝いできることがあれば、ぜひお声がけください。", hint: "協力の申し出", en: "Please let me know if there is any way I can help with the preparations.", ex: "Please let me know if there is any way I can help with setting up the equipment." },
+
+      // 7. 関心表明・評価・招待への返答
+      { id: "em28", group: "⑦ 関心・評価・返答", ja: "特に〜を学ぶのを楽しみにしていました。", hint: "looking forward to + -ing", en: "I was especially looking forward to learning how [X works].", ex: "I was especially looking forward to learning how researchers handle delicate samples." },
+      { id: "em29", group: "⑦ 関心・評価・返答", ja: "依然として〜に強い関心があるため、…", hint: "欠席しても意欲を示す繋ぎ", en: "Since I am still very interested in [the topic], ...", ex: "Since I am still very interested in the measurement method, I hope to review the notes." },
+      { id: "em30", group: "⑦ 関心・評価・返答", ja: "ご招待いただきありがとうございます。ぜひ参加させていただきます。", hint: "招待への承諾", en: "Thank you for the invitation. I would be delighted to attend [the event].", ex: "Thank you for the invitation. I would be delighted to attend the welcome reception." },
+      { id: "em31", group: "⑦ 関心・評価・返答", ja: "特に〜の点（内容・構成・雰囲気）が素晴らしいと感じました。", hint: "ポジティブな感想を求められたとき", en: "I was particularly impressed by [the clear explanations / engaging articles].", ex: "I was particularly impressed by the thoughtful selection of articles in the first issue." },
+
+      // 8. 代替案・次のアクション・結び
+      { id: "em32", group: "⑧ 代替案・結び", ja: "難しい場合、他に〜する方法があれば教えてください。", hint: "代替手段の確認（超頻出）", en: "If not, please let me know if there is another way to [follow the talk / submit the form].", ex: "If not, please let me know if there is another way to follow the talk." },
+      { id: "em33", group: "⑧ 代替案・結び", ja: "私の代わり（代理人）に友人が受け取りに行くことは可能でしょうか？", hint: "on my behalf", en: "Would it be possible for a friend to [pick it up] on my behalf?", ex: "Would it be possible for a friend to pick up the book on my behalf?" },
+      { id: "em34", group: "⑧ 代替案・結び", ja: "私は[火曜午後]か[木曜午前]であれば都合がつきます。", hint: "別日程の具体的な候補提示", en: "I am available on [Tuesday afternoon] or [Thursday morning], whichever works best for you.", ex: "I am available on Tuesday afternoon or Thursday morning, whichever works best for you." },
+      { id: "em35", group: "⑧ 代替案・結び", ja: "お時間とご対応に感謝します。ご返信をお待ちしております。", hint: "万能の結び（固定して時間短縮）", en: "Thank you for your time and help, and I look forward to hearing from you.", ex: "Thank you for your time and help, and I look forward to hearing from you." },
+      { id: "em36", group: "⑧ 代替案・結び", ja: "締め署名（フォーマル vs セミフォーマル）", hint: "教授・公式=Sincerely / 一般=Best regards", en: "Sincerely, [Your Name]  /  Best regards, [Your Name]", ex: "Best regards, [Your Name]" }
+    ],
+
+    "academic-discussion": [
+      // 1. 立場表明
+      { id: "ad1", group: "① 立場表明", ja: "私の見解では、〜すべきである（ただし…という条件で）。", hint: "条件付き賛成に最適", en: "In my view, [subject] should ..., provided that ...", ex: "In my view, universities should allow AI tools, provided that clear guidelines are established." },
+      { id: "ad2", group: "① 立場表明", ja: "主に〜という理由から、BよりAの方が有効だと強く思う。", hint: "二択比較で明確に立場を出す", en: "I strongly believe that [A] is more effective than [B], primarily because ...", ex: "I strongly believe that in-person seminars are more effective than online ones, primarily because spontaneous discussions thrive." },
+      { id: "ad3", group: "① 立場表明", ja: "〜には賛成できない。なぜなら…だからだ。", hint: "明確な反対表明", en: "I am not convinced that [X] is the right approach, since ...", ex: "I am not convinced that banning smartphones in all classes is the right approach, since they can serve as useful reference tools." },
+      { id: "ad4", group: "① 立場表明", ja: "一方だけを選ぶより、AとBのバランス（組み合わせ）が最善だ。", hint: "ハイブリッド・折衷案を出すとき", en: "Rather than choosing strictly between [A] and [B], a balanced approach that combines both is ideal.", ex: "Rather than choosing strictly between online and in-person classes, a hybrid format is ideal." },
+
+      // 2. 他学生への言及
+      { id: "ad5", group: "② 他学生への言及", ja: "〜という[相手]の懸念は理解できるが、私は〜と考える。", hint: "鉄板の譲歩→反論パターン", en: "While I understand [Name]'s concern that ..., I believe ...", ex: "While I understand Kelly's concern that AI may weaken basic skills, banning it outright is unrealistic." },
+      { id: "ad6", group: "② 他学生への言及", ja: "〜という点で[相手]に同意し、さらに〜を付け加えたい。", hint: "同意＋独自視点の追加", en: "I agree with [Name] that ..., and I would like to add that ...", ex: "I agree with Sora that face-to-face talks spark ideas, and I would like to add that they strengthen long-term collaborations." },
+      { id: "ad7", group: "② 他学生への言及", ja: "[相手]はもっともな点を挙げているが、〜という事実を見落としている。", hint: "丁寧かつ鋭い反論", en: "[Name] raises a valid point about [X]; however, this view overlooks the fact that ...", ex: "Alex raises a valid point about commuting time; however, this view overlooks the value of informal lab discussions." },
+      { id: "ad8", group: "② 他学生への言及", ja: "[相手]の意見に加えて、〜という点も同様に重要だ。", hint: "Building on ...", en: "Building on [Name]'s point, it is equally important to consider [Y].", ex: "Building on Marcus's point, it is equally important to consider how employers evaluate AI literacy." },
+
+      // 3. 理由づけ・因果・観点
+      { id: "ad9", group: "③ 理由づけ・因果・観点", ja: "〜の最大の利点は、…できる点にある。", hint: "核となる理由を1文で提示", en: "A key advantage of [X] is that it enables [people] to ...", ex: "A key advantage of public funding for basic science is that it enables researchers to pursue high-risk breakthroughs." },
+      { id: "ad10", group: "③ 理由づけ・因果・観点", ja: "長期的な視点から見ると、〜は…につながる。", hint: "long-term perspective / leads to", en: "From a long-term perspective, [X] leads to [greater innovation / lower costs].", ex: "From a long-term perspective, investing in public transit leads to lower emissions and healthier cities." },
+      { id: "ad11", group: "③ 理由づけ・因果・観点", ja: "〜は…において極めて重要な役割を果たす。", hint: "plays a crucial role in", en: "[X] plays a crucial role in [developing critical thinking / fostering creativity].", ex: "Direct mentorship plays a crucial role in developing independent research skills." },
+      { id: "ad12", group: "③ 理由づけ・因果・観点", ja: "その結果、〜は…せざるを得なくなる／…できるようになる。", hint: "As a result,", en: "As a result, [students / companies] are better equipped to [handle real-world challenges].", ex: "As a result, students are better equipped to evaluate automated outputs critically." },
+
+      // 4. 具体例・仮定
+      { id: "ad13", group: "④ 具体例・仮定", ja: "例えば〜の場面では、…", hint: "具体例への導入", en: "For instance, in [a science course / a typical workplace], ...", ex: "For instance, in a physics course, students can use AI to debug code while still deriving equations themselves." },
+      { id: "ad14", group: "④ 具体例・仮定", ja: "〜という状況を考えてみてほしい。", hint: "仮想シナリオで具体化", en: "Consider a situation where [a student / city] ...", ex: "Consider a situation where a small town loses its only local bookstore due to online retail." },
+      { id: "ad15", group: "④ 具体例・仮定", ja: "もし仮に〜すれば、…になるだろう。", hint: "仮定法で結果を予測", en: "If [universities] were to [ban X], students would simply [use it without guidance].", ex: "If universities were to ban AI completely, students would simply use it without learning proper standards." },
+      { id: "ad16", group: "④ 具体例・仮定", ja: "実際、私の学生としての経験でも〜だった。", hint: "実体験を学術トーンで出す", en: "In fact, based on my own experience as a student, ...", ex: "In fact, based on my own experience as a student, informal discussions after seminars often clarify complex concepts." },
+
+      // 5. 対比・整理
+      { id: "ad17", group: "⑤ 対比・メリット整理", ja: "この方法は[利点1]だけでなく、[利点2]ももたらす。", hint: "not only ..., but also ...", en: "This approach not only [benefit 1], but also [benefit 2].", ex: "This approach not only saves valuable class time, but also encourages deeper critical thinking." },
+      { id: "ad18", group: "⑤ 対比・メリット整理", ja: "〜を全面禁止するのは、現実的でも有益でもない。", hint: "neither A nor B", en: "Banning [X] outright is neither realistic nor helpful.", ex: "Banning these tools outright is neither realistic nor helpful for students' future careers." },
+      { id: "ad19", group: "⑤ 対比・メリット整理", ja: "Aは〜する一方、Bは…する。", hint: "Whereas A ..., B ...", en: "Whereas [A] focuses on [short-term efficiency], [B] promotes [deeper understanding].", ex: "Whereas online lectures focus on convenience, in-person seminars promote deeper collaborative thinking." },
+      { id: "ad20", group: "⑤ 対比・メリット整理", ja: "〜を近道としてではなく、学習補助として使うことができる。", hint: "as A rather than B", en: "Instructors can design tasks that use [X] as [a learning aid] rather than [a shortcut].", ex: "Instructors can design assignments that use AI as a learning aid rather than a shortcut." },
+
+      // 6. 反論の先回り・ヘッジング
+      { id: "ad21", group: "⑥ 反論先回り・留保", ja: "確かに〜には初期コスト（欠点）が伴う。", hint: "Admittedly,（説得力が上がる）", en: "Admittedly, [this policy] involves [initial costs / certain risks].", ex: "Admittedly, redesigning assessments requires extra effort from instructors at first." },
+      { id: "ad22", group: "⑥ 反論先回り・留保", ja: "このリスクを最小限に抑えるため、〜すべきだ。", hint: "欠点への現実的な対策を添える", en: "To minimize this risk, [institutions] can require [oral defenses / clear disclosure].", ex: "To minimize this risk, instructors can require students to defend their results orally." },
+      { id: "ad23", group: "⑥ 反論先回り・留保", ja: "〜を批判する人は…と主張するかもしれないが、それでも〜。", hint: "Critics might argue that ...", en: "Critics might argue that [X]; nonetheless, [Y].", ex: "Critics might argue that remote work reduces teamwork; nonetheless, clear communication tools can bridge the gap." },
+
+      // 7. 結論
+      { id: "ad24", group: "⑦ 結論・まとめ", ja: "したがって、〜の利点は[反対側の懸念/コスト]を大きく上回る。", hint: "far outweigh", en: "Therefore, the benefits of [X] far outweigh [the potential drawbacks].", ex: "Therefore, the long-term benefits of teaching responsible AI use far outweigh the risks." },
+      { id: "ad25", group: "⑦ 結論・まとめ", ja: "結局のところ、〜の方がはるかに学生の将来に役立つ。", hint: "Ultimately, ... prepares ... far better than ...", en: "Ultimately, [X] prepares [students] far better than [Y].", ex: "Ultimately, guided use prepares students far better than a complete ban." },
+      { id: "ad26", group: "⑦ 結論・まとめ", ja: "以上の理由から、〜が最も現実的で効果的な選択である。", hint: "For these reasons,", en: "For these reasons, [X] is the most practical and effective choice.", ex: "For these reasons, combining online flexibility with in-person discussion is the most effective choice." }
+    ],
+
+    "build-sentence": [
+      { id: "bs1", group: "① 間接疑問文（最頻出トラップ）", ja: "図書館が何時に閉まるかご存じですか？", hint: "疑問詞＋主語＋動詞（平叙文の語順！）", en: "Do you know what time the library closes?", ex: "NG: what time does the library close" },
+      { id: "bs2", group: "① 間接疑問文（最頻出トラップ）", ja: "教授のオフィスがどこにあるか教えていただけますか？", hint: "where + S + V", en: "Could you tell me where the professor's office is?", ex: "NG: where is the professor's office" },
+      { id: "bs3", group: "① 間接疑問文（最頻出トラップ）", ja: "会議が延期されたかどうか分かりません。", hint: "whether + S + V", en: "I am not sure whether the meeting has been postponed.", ex: "whether/if の後ろも必ず S + V の語順" },
+      { id: "bs4", group: "② 関係詞・修飾の語順", ja: "昨日注文した本がまだ届いていません。", hint: "名詞＋(that) S V＋本動詞", en: "The book I ordered yesterday has not arrived yet.", ex: "主語ブロックの直後に has not arrived" },
+      { id: "bs5", group: "② 関係詞・修飾の語順", ja: "それが私がその講義を取った理由です。", hint: "That is why + S + V", en: "That is why I decided to take the course.", ex: "why の後ろは疑問文にしない" },
+      { id: "bs6", group: "③ 副詞・助動詞・完了形の位置", ja: "彼女は締め切りに遅れることはめったにない。", hint: "be動詞の後ろ／一般動詞の前（rarely / usually）", en: "She is rarely late for a deadline.", ex: "She rarely misses a deadline." },
+      { id: "bs7", group: "③ 副詞・助動詞・完了形の位置", ja: "もっと早く申し込んでおくべきだった。", hint: "should have + 過去分詞", en: "I should have registered much earlier.", ex: "助動詞＋have＋p.p. の塊を崩さない" },
+      { id: "bs8", group: "④ 重要構文（It is / 比較 / 受動態）", ja: "学生が事前に資料を読むことは重要だ。", hint: "It is + 形容詞 + for 人 + to V", en: "It is important for students to read the materials beforehand.", ex: "for students は to の直前" },
+      { id: "bs9", group: "④ 重要構文（It is / 比較 / 受動態）", ja: "その実験は私が予想していたほど難しくなかった。", hint: "not as + 形容詞 + as ...", en: "The experiment was not as difficult as I had expected.", ex: "as ... as の間に形容詞" },
+      { id: "bs10", group: "④ 重要構文（It is / 比較 / 受動態）", ja: "新しいスケジュールは来週発表される予定だ。", hint: "will be + 過去分詞", en: "The new schedule will be announced next week.", ex: "助動詞＋be＋p.p.＋時を表す副詞句" }
+    ]
+  };
+
+  // ===== BLUEPRINTS & MODEL ANSWERS =====
   const BLUEPRINTS = {
-    email: {
+    "write-email": {
       title: "4段構成の型（Write an Email / 80〜120語）",
       steps: [
-        { cls: "", t: "① 挨拶 ＋ 用件の一文（15〜20語）", d: "誰に何の件で書いているかを1文で即提示。件名は省略可。" },
-        { cls: "s2", t: "② 指示1・2への回答（35〜45語）", d: "背景・理由・具体的な関心事を2文で簡潔に述べる。" },
-        { cls: "s3", t: "③ 指示3への回答：依頼・質問（30〜40語）", d: "丁寧な疑問文（Would it be possible / Would ... be available）＋代替案の確認。" },
-        { cls: "s4", t: "④ 結びの挨拶（15〜20語）", d: "感謝＋返信待ちの一文＋署名。毎回同じ定型文を固定。" }
+        { cls: "", t: "① 挨拶 ＋ 用件の一文（15〜20語）", d: "宛先に応じた挨拶（Dear Professor / Dear Jamie）＋何の件かを1文で即提示。" },
+        { cls: "s2", t: "② 指示1・2への回答（35〜45語）", d: "背景・理由・具体的な関心事や問題点を2文で明確に書く。" },
+        { cls: "s3", t: "③ 指示3への回答：依頼・確認・代替案（30〜40語）", d: "丁寧な疑問文（Would it be possible / Could you please...）＋代替案。" },
+        { cls: "s4", t: "④ 結びの挨拶（15〜20語）", d: "感謝＋返信待ち＋署名。毎回固定して時間短縮。" }
       ],
-      modelTitle: "模範解答（初回お題：物理サークル講演）",
-      modelWords: "107 words",
+      modelTitle: "ETS 2026 基準確認済み 模範解答（初回お題：物理サークル講演）",
+      modelWords: "107 words / Score 5 水準",
       legend: [
         { cls: "hl-1", t: "① 挨拶・用件" },
         { cls: "hl-2", t: "② 欠席理由＋学びたかった点" },
@@ -799,16 +974,16 @@
         <p><span class="hl-4">Thank you for organizing this event, and I look forward to hearing from you.</span></p>
         <p><span class="hl-4">Best regards,<br>[Your Name]</span></p>`
     },
-    discussion: {
-      title: "4段構成の型（Academic Discussion / 100〜150語）",
+    "academic-discussion": {
+      title: "4段構成の型（Academic Discussion / 110〜150語）",
       steps: [
-        { cls: "", t: "① 自分の立場を即明言（15〜20語）", d: "賛成・反対、またはどちらを重視するかを1文目で宣言。" },
+        { cls: "", t: "① 自分の立場を即明言（15〜20語）", d: "賛成・反対・条件付き・バランス型などを1文目で宣言。" },
         { cls: "s2", t: "② 他学生の意見への短い言及（20〜30語）", d: "譲歩（While I understand...）または同意＋追加で議論に参加。" },
-        { cls: "s3", t: "③ 独自の理由 ＋ 具体例（55〜75語）", d: "採点の核。大学・研究・日常の具体例を1つ深く書く。" },
-        { cls: "s4", t: "④ 1文でまとめる（15〜20語）", d: "余裕があれば1文で締める。" }
+        { cls: "s3", t: "③ 独自の理由 ＋ 具体例（55〜75語）", d: "採点の核。大学・研究・日常の具体例を1つ深く展開。" },
+        { cls: "s4", t: "④ 1文でまとめる（15〜20語）", d: "余裕があれば結論を1文で締める（最低100語を確実にクリア）。" }
       ],
-      modelTitle: "模範解答例（大学課題でのAI利用）",
-      modelWords: "124 words",
+      modelTitle: "ETS 2026 基準確認済み 模範解答（大学課題でのAI利用）",
+      modelWords: "124 words / Score 5 水準",
       legend: [
         { cls: "hl-1", t: "① 立場" },
         { cls: "hl-2", t: "② 譲歩・他学生言及" },
@@ -820,97 +995,214 @@
         <p><span class="hl-2">While I understand Kelly's concern that overreliance on AI could weaken foundational skills, banning these tools outright is neither realistic nor helpful for students' future careers.</span></p>
         <p><span class="hl-3">Instead, instructors can design assignments that use AI as a learning aid rather than a shortcut. For instance, in a science course, students could use an AI assistant to debug simulation code or check the clarity of their explanations, while still being required to derive key equations and defend their results orally.</span></p>
         <p><span class="hl-4">Therefore, teaching responsible and transparent use prepares students far better than a complete ban.</span></p>`
+    },
+    "build-sentence": {
+      title: "Build a Sentence 攻略ポイント（10問・目安6分）",
+      steps: [
+        { cls: "", t: "① まず「主語＋動詞（S+V）」の核を置く", d: "会話の1人目の発言を見て、疑問文なのか平叙文なのかを即判断する。" },
+        { cls: "s2", t: "② 間接疑問文の語順に注意", d: "Do you know / Could you tell me / I wonder の後ろは必ず S + V（疑問文語順にしない）。" },
+        { cls: "s3", t: "③ 修飾語・副詞・前置詞の位置を確認", d: "頻度副詞は be動詞の後・一般動詞の前。時や場所の句は原則文末。" },
+        { cls: "s4", t: "④ 最後に頭から1回音読して不自然さを潰す", d: "1語ミスで0点のため、冠詞・前置詞の余りや抜けを必ず確認。" }
+      ],
+      modelTitle: "本番での時間配分の目安",
+      modelWords: "1問 約30〜35秒",
+      legend: [],
+      modelHtml: `<p style="font-family:inherit;font-size:0.88rem;">Build a Sentence 10問を約6分で終えると、続く Write an Email（7分）と Academic Discussion（10分）に余裕を持って入れます。左の10パターンを赤シートで反射的に組めるようにしておくと安定します。</p>`
     }
   };
 
-  const PROMPTS = [
-    {
-      id: "email-physics-talk",
-      type: "Write an Email",
-      seconds: 420,
-      minWords: 80,
-      maxWords: 120,
-      title: "【初回課題】物理サークル講演の欠席連絡（Jamie Lee）",
-      body: `A campus physics club is hosting a short talk on how researchers measure electrical properties in very thin materials. You registered for the talk, but its new time overlaps with a required laboratory class. You still want to learn about the measurement method.
+  // ===== PRACTICE PROMPTS =====
+  const PROMPTS = {
+    "write-email": [
+      {
+        id: "email-physics-talk",
+        type: "Write an Email",
+        seconds: 420, minWords: 80, maxWords: 120,
+        title: "【初回課題】物理サークル講演の欠席連絡（Jamie Lee）",
+        body: `A campus physics club is hosting a short talk on how researchers measure electrical properties in very thin materials. You registered for the talk, but its new time overlaps with a required laboratory class. You still want to learn about the measurement method.
 
 Write an email to the event organizer, Jamie Lee. In your email:`,
-      checks: [
-        "Explain why you can no longer attend.（参加できなくなった理由）",
-        "Mention one thing you were hoping to learn.（学びたかった点を1つ）",
-        "Ask whether a recording, slides, or another way to follow the talk will be available.（録画・スライド・代替手段の確認）"
-      ],
-      hint: `<strong>4段構成：</strong><br>
-1. <code>Dear Jamie, I am writing regarding ...</code><br>
-2. <code>Unfortunately, the rescheduled time now overlaps with ..., so I will no longer be able to attend. I was especially looking forward to learning ...</code><br>
-3. <code>Would a recording or the presentation slides be available afterward? If not, please let me know if there is another way to ...</code><br>
-4. <code>Thank you for organizing this event, and I look forward to hearing from you. Best regards,</code>`
-    },
-    {
-      id: "email-library-book",
-      type: "Write an Email",
-      seconds: 420,
-      minWords: 80,
-      maxWords: 120,
-      title: "【練習2】図書館の予約図書の受取延長（Ms. Carter）",
-      body: `You requested a specialized reference book through the university library, and it has just arrived at the pickup desk. However, you will be away at a three-day academic workshop in another city and cannot pick it up before the standard hold period expires.
+        checks: [
+          "Explain why you can no longer attend.（参加できなくなった理由）",
+          "Mention one thing you were hoping to learn.（学びたかった点を1つ）",
+          "Ask whether a recording, slides, or another way to follow the talk will be available.（録画・スライド・代替手段の確認）"
+        ],
+        hint: `1. <code>Dear Jamie, I am writing regarding ...</code><br>2. <code>Unfortunately, the rescheduled time now overlaps with ..., so I will no longer be able to attend. I was especially looking forward to learning ...</code><br>3. <code>Would a recording or the presentation slides be available afterward? If not, please let me know if there is another way to ...</code><br>4. <code>Thank you for organizing this event, and I look forward to hearing from you. Best regards,</code>`
+      },
+      {
+        id: "email-library-book",
+        type: "Write an Email",
+        seconds: 420, minWords: 80, maxWords: 120,
+        title: "【練習2】図書館の予約図書の受取延長（Ms. Carter）",
+        body: `You requested a specialized reference book through the university library, and it has just arrived at the pickup desk. However, you will be away at a three-day academic workshop in another city and cannot pick it up before the standard hold period expires.
 
 Write an email to the librarian, Ms. Carter. In your email:`,
-      checks: [
-        "Explain why you cannot pick up the book on time.",
-        "State when you will be able to visit the library.",
-        "Ask if the hold period can be extended or if a friend can pick it up for you."
-      ],
-      hint: `<strong>使える表現：</strong><br>
-・<code>I am writing regarding the reference book I requested...</code><br>
-・<code>Unfortunately, I will be attending a three-day workshop out of town...</code><br>
-・<code>Would it be possible to extend the hold period until [曜日]? If not, could a friend pick it up on my behalf?</code>`
-    },
-    {
-      id: "disc-ai-coursework",
-      type: "Academic Discussion",
-      seconds: 600,
-      minWords: 100,
-      maxWords: 150,
-      title: "【練習3】Discussion：大学課題でのAI利用",
-      body: `Professor: Many universities are debating whether students should be allowed to use generative AI tools when completing coursework. Do you think universities should permit AI use with guidelines, or prohibit it in assignments?
+        checks: [
+          "Explain why you cannot pick up the book on time.",
+          "State when you will be able to visit the library.",
+          "Ask if the hold period can be extended or if a friend can pick it up for you."
+        ],
+        hint: `・<code>I am writing regarding the reference book I requested...</code><br>・<code>Unfortunately, I will be away at a three-day workshop...</code><br>・<code>Would it be possible to extend the hold period until ...? If not, could a friend pick it up on my behalf?</code>`
+      },
+      {
+        id: "email-submission-glitch",
+        type: "Write an Email",
+        seconds: 420, minWords: 80, maxWords: 120,
+        title: "【練習3】オンライン提出フォームのエラー確認（Editor）",
+        body: `A new campus science magazine invited students to submit short articles explaining research topics to general readers. You enjoyed the first issue and tried to submit an article through the online form, but an error message appeared when you clicked submit.
+
+Write an email to the editor of the magazine. In your email:`,
+        checks: [
+          "Mention one thing you liked about the first issue.",
+          "Describe the problem you experienced with the submission form.",
+          "Ask whether your article was received or how you should resubmit it."
+        ],
+        hint: `・<code>Dear Editor, I am writing to express how much I enjoyed...</code><br>・<code>When I tried to submit ..., an error message appeared. Because of this issue, I am uncertain whether ...</code><br>・<code>Could you please confirm whether my article was received? If not, please let me know if there is another way to submit it.</code>`
+      }
+    ],
+    "academic-discussion": [
+      {
+        id: "disc-ai-coursework",
+        type: "Academic Discussion",
+        seconds: 600, minWords: 100, maxWords: 150,
+        title: "【練習1】大学課題でのAI利用",
+        body: `Professor: Many universities are debating whether students should be allowed to use generative AI tools when completing coursework. Do you think universities should permit AI use with guidelines, or prohibit it in assignments?
 
 Kelly: I think AI should be banned in assignments because students might rely on it too much and fail to build basic analytical skills.
 Marcus: I disagree. AI is already part of modern workplaces, so universities should teach students how to use it effectively and ethically.`,
-      checks: [
-        "自分の立場を1文目で明確に述べる",
-        "Kelly または Marcus の意見に触れる",
-        "独自の理由と具体例（1つ）を展開する"
-      ],
-      hint: `<strong>4段構成：</strong><br>
-1. <code>In my view, universities should ...</code><br>
-2. <code>While I understand Kelly's concern that ..., I believe ...</code><br>
-3. <code>For instance, in a science/research course, ...</code><br>
-4. <code>Therefore, ...</code>`
-    },
-    {
-      id: "disc-remote-seminars",
-      type: "Academic Discussion",
-      seconds: 600,
-      minWords: 100,
-      maxWords: 150,
-      title: "【練習4】Discussion：対面ゼミ vs オンラインゼミ",
-      body: `Professor: Some graduate departments are considering moving weekly research seminars online to make them easier to attend, while others insist on keeping them strictly in person. Which format do you think is better for graduate students, and why?
+        checks: [
+          "自分の立場を1文目で明確に述べる",
+          "Kelly または Marcus の意見に触れる",
+          "独自の理由と具体例（1つ）を展開する（最低100語以上）"
+        ],
+        hint: `1. <code>In my view, universities should ...</code><br>2. <code>While I understand Kelly's concern that ..., I believe ...</code><br>3. <code>For instance, in a science course, ...</code><br>4. <code>Therefore, ...</code>`
+      },
+      {
+        id: "disc-remote-seminars",
+        type: "Academic Discussion",
+        seconds: 600, minWords: 100, maxWords: 150,
+        title: "【練習2】対面ゼミ vs オンラインゼミ",
+        body: `Professor: Some graduate departments are considering moving weekly research seminars online to make them easier to attend, while others insist on keeping them strictly in person. Which format do you think is better for graduate students, and why?
 
 Alex: Online seminars save commuting time and allow guest speakers from abroad to join easily.
 Sora: In-person seminars are much better because spontaneous discussions after the talk often lead to new research ideas.`,
-      checks: [
-        "自分の立場（対面・オンライン・ハイブリッド等）を明言",
-        "Alex または Sora の意見に触れる",
-        "研究・学習の具体例を1つ入れて説得力を出す"
+        checks: [
+          "自分の立場（対面・オンライン・ハイブリッド等）を明言",
+          "Alex または Sora の意見に触れる",
+          "研究・学習の具体例を1つ入れて説得力を出す（最低100語以上）"
+        ],
+        hint: `・<code>I strongly believe that ... is more effective than ..., primarily because ...</code><br>・<code>I agree with Sora that ..., and I would like to add that ...</code><br>・<code>For instance, ...</code>`
+      }
+    ]
+  };
+
+  // ===== LISTENING / SPEAKING STUDY GUIDES =====
+  const SKILL_GUIDES = {
+    "listen-and-repeat": {
+      title: "Listen and Repeat 練習ガイド（最優先）",
+      steps: [
+        "ETS公式の2026年以降対応練習問題（Teacher Practice Test 1・2）の音声を用意する。PDFは設問番号だけ確認し、スクリプトは見ない。",
+        "音声を1回だけ聞き、直後にスマホのボイスメモ等で復唱を録音する（メモ不可・1回勝負）。",
+        "録音とスクリプトを照合し、①「聞き取れなかった箇所」と ②「聞こえたのに復唱で落ちた機能語（a/the/s/前置詞）」を分けてメモする。",
+        "意味のまとまり（主語＋動詞／前置詞句／修飾節）のチャンクを意識して1回だけ言い直し、次の初見文へ進む。"
       ],
-      hint: `<strong>使える表現：</strong><br>
-・<code>I strongly believe that ... is more beneficial, primarily because ...</code><br>
-・<code>I agree with Sora that ..., and I would like to add that ...</code><br>
-・<code>For example, ...</code>`
+      checklist: [
+        "冠詞（a / an / the）や複数形の -s を落としていないか",
+        "前置詞（in / on / at / for / to）を飛ばしていないか",
+        "北米以外のアクセント（英・豪・NZ）の母音や語尾に戸惑わなかったか",
+        "後半の長い文で語尾がフェードアウトせず、チャンクごとに区切って記憶できたか"
+      ]
+    },
+    "take-an-interview": {
+      title: "Take an Interview 練習ガイド",
+      steps: [
+        "質問を聞き終えたら、1〜2秒以内にまず「質問への直接の答え（結論）」を言い切る。",
+        "続けて「理由1つ＋短い具体例（大学・研究・日常）」を自然なペースで話す。",
+        "録音を聞き直し、不自然な長い沈黙や主語・時制のブレがないかだけ1点確認する。"
+      ],
+      checklist: [
+        "暗記テンプレートに無理やり当てはめず、質問に直接答えているか",
+        "難しい単語を探して止まるより、平易な英語で止めずに話し切れたか"
+      ]
+    },
+    "listen-choose-response": {
+      title: "Listen and Choose a Response 練習ガイド",
+      steps: [
+        "ETS公式練習問題の短文応答を1回聞き、話者の意図（依頼・提案・断り・質問）を即判断する。",
+        "間違えた問題だけスクリプトを確認し、自分が引っかかった表現（間接的な断り等）をメモする。"
+      ],
+      checklist: [
+        "冒頭の疑問詞や助動詞（Would you mind... / How about...）を聞き取れたか",
+        "単語の表面的な一致ではなく、会話の機能として自然な返答を選べたか"
+      ]
+    },
+    "listen-conversation": {
+      title: "Listen to a Conversation 練習ガイド",
+      steps: [
+        "最初の10秒で「誰が・何の目的で話しているか」を掴む。",
+        "解決策や次に取る行動（合意した内容）に集中して聞く。"
+      ],
+      checklist: [
+        "話者それぞれの立場と意見の違いを区別できたか",
+        "最終的な結論（いつ・誰が・何をするか）を落とさなかったか"
+      ]
+    },
+    "listen-announcement": {
+      title: "Listen to an Announcement 練習ガイド",
+      steps: [
+        "アナウンスの主題（変更・締切・イベント案内）を最初に押さえる。",
+        "日時・場所・条件・例外事項など実用情報だけを短くメモする。"
+      ],
+      checklist: [
+        "「変更前」と「変更後」を取り違えていないか",
+        "聞き手が取るべき次のアクションを正確に把握できたか"
+      ]
+    },
+    "listen-academic-talk": {
+      title: "Listen to an Academic Talk 練習ガイド",
+      steps: [
+        "冒頭のトピック提示と、具体例・対比・結論の枠組みを意識して聞く。",
+        "専門用語の綴りより「その概念が何の例・対比として出てきたか」を追う。"
+      ],
+      checklist: [
+        "具体例が「どの主張を説明するため」に出されたか答えられるか",
+        "However / In contrast などの転換サインを拾えたか"
+      ]
     }
-  ];
+  };
+
+  // ===== APP STATE =====
+  let state = {
+    section: "writing",      // writing | listening | speaking
+    activeFormat: null,      // null = overview, else format id
+    studyTab: "drill",       // drill | flashcards | practice | history
+    redSheetOn: false,
+    selectedCategory: "ALL",
+    fcSize: 5,
+    fcSessionCards: [],
+    fcMissedCards: [],
+    fcIndex: 0,
+    fcFlipped: false,
+    fcDone: false,
+    fcKnownInSession: 0,
+    practicePromptIdx: 0
+  };
+
+  const FC_STORAGE_KEY = "toefl_fc_mastered_v2";
+  const HIST_STORAGE_KEY = "toefl_writing_trainer_history_v1";
+  let masteredSet = new Set(JSON.parse(localStorage.getItem(FC_STORAGE_KEY) || "[]"));
+
+  function saveMastered() {
+    localStorage.setItem(FC_STORAGE_KEY, JSON.stringify([...masteredSet]));
+  }
+
+  // Practice timer state
+  let timerInterval = null;
+  let remainingSec = 420;
+  let elapsedSec = 0;
 
   // Utilities
+  const appRoot = document.getElementById("app-root");
   const toastEl = document.getElementById("toast");
   let toastTimer;
   function showToast(msg) {
@@ -919,20 +1211,15 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1700);
   }
-
   function speakEnglish(text) {
-    if (!("speechSynthesis" in window)) {
-      showToast("このブラウザは音声読み上げに未対応です");
-      return;
-    }
+    if (!("speechSynthesis" in window)) { showToast("音声読み上げに未対応のブラウザです"); return; }
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "en-US";
-    utter.rate = 0.95;
-    window.speechSynthesis.speak(utter);
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
   }
-
-  function shuffleArray(arr) {
+  function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -940,52 +1227,278 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     }
     return a;
   }
+  function formatTime(sec) {
+    const sign = sec < 0 ? "-" : "";
+    const abs = Math.abs(sec);
+    return sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
+  }
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
 
-  // Main Tabs
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
-      if (btn.dataset.tab === "history") renderHistory();
-    });
+  function findFormat(formatId) {
+    for (const [secKey, sec] of Object.entries(SECTIONS)) {
+      const f = sec.formats.find(x => x.id === formatId);
+      if (f) return { secKey, sec, format: f };
+    }
+    return null;
+  }
+
+  // ===== MODAL =====
+  const detailModal = document.getElementById("detail-modal");
+  const modalSectionBadge = document.getElementById("modal-section-badge");
+  const modalTitle = document.getElementById("modal-title");
+  const modalBody = document.getElementById("modal-body");
+  const modalGoStudy = document.getElementById("modal-go-study");
+  let modalTargetFormatId = null;
+
+  function openDetailModal(formatId) {
+    const info = findFormat(formatId);
+    if (!info) return;
+    modalTargetFormatId = formatId;
+    modalSectionBadge.textContent = info.sec.title;
+    modalTitle.textContent = info.format.name;
+    const d = info.format.details;
+    modalBody.innerHTML = `
+      <div class="modal-section">
+        <h3>形式・時間・仕様</h3>
+        <ul>${d.specs.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="modal-section">
+        <h3>採点基準・評価ポイント</h3>
+        <ul>${d.rubric.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="modal-section">
+        <h3>攻略のコツ</h3>
+        <ul>${d.tips.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="modal-section">
+        <h3>TOEFL 公式ソース（ETS）</h3>
+        <div class="source-list">
+          ${d.sources.map(src => `<a class="source-link" href="${src.url}" target="_blank" rel="noopener noreferrer">🔗 ${src.label}</a>`).join("")}
+        </div>
+      </div>
+    `;
+    detailModal.classList.add("open");
+  }
+  function closeDetailModal() { detailModal.classList.remove("open"); }
+  document.getElementById("modal-close").addEventListener("click", closeDetailModal);
+  document.getElementById("modal-close-btn").addEventListener("click", closeDetailModal);
+  detailModal.addEventListener("click", e => { if (e.target === detailModal) closeDetailModal(); });
+  modalGoStudy.addEventListener("click", () => {
+    closeDetailModal();
+    if (modalTargetFormatId) enterFormatStudy(modalTargetFormatId);
   });
 
-  // ===== DRILL VIEW (WORKBOOK + RED SHEET) =====
-  let currentDrillTask = "email";
-  let redSheetOn = false;
+  // ===== NAVIGATION =====
+  document.querySelectorAll("#top-nav .nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      stopTimer();
+      state.section = btn.dataset.section;
+      state.activeFormat = null;
+      updateTopNavUI();
+      render();
+    });
+  });
+  document.getElementById("brand-home").addEventListener("click", () => {
+    stopTimer();
+    state.activeFormat = null;
+    render();
+  });
 
-  const drillListCard = document.getElementById("drill-list-card");
-  const drillListTitle = document.getElementById("drill-list-title");
-  const drillHintNote = document.getElementById("drill-hint-note");
-  const drillListContainer = document.getElementById("drill-list-container");
-  const blueprintCard = document.getElementById("blueprint-card");
-  const modelCard = document.getElementById("model-card");
-  const btnRedSheet = document.getElementById("btn-red-sheet");
+  function updateTopNavUI() {
+    document.querySelectorAll("#top-nav .nav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.section === state.section);
+    });
+  }
 
-  function renderDrill() {
-    const items = PHRASES.filter(p => p.deck === currentDrillTask);
-    drillListTitle.textContent = currentDrillTask === "email"
-      ? `Write an Email 決まり文句ドリル（${items.length}表現）`
-      : `Academic Discussion 決まり文句ドリル（${items.length}表現）`;
-    drillHintNote.textContent = redSheetOn
-      ? "赤シートON：赤い部分をタップして答え確認"
-      : "一覧で眺める → 慣れたら赤シートON";
+  function enterFormatStudy(formatId) {
+    stopTimer();
+    const info = findFormat(formatId);
+    if (!info) return;
+    state.section = info.secKey;
+    state.activeFormat = formatId;
+    state.studyTab = "drill";
+    state.selectedCategory = "ALL";
+    state.redSheetOn = false;
+    state.practicePromptIdx = 0;
+    updateTopNavUI();
+    if (PHRASE_BANKS[formatId]) {
+      initRandomFlashcards(formatId);
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
-    // Group phrases
-    const groups = new Map();
-    items.forEach(p => {
-      if (!groups.has(p.group)) groups.set(p.group, []);
-      groups.get(p.group).push(p);
+  function initRandomFlashcards(formatId, customCards = null) {
+    const pool = PHRASE_BANKS[formatId] || [];
+    if (customCards) {
+      state.fcSessionCards = shuffle(customCards);
+    } else {
+      const unlearned = shuffle(pool.filter(p => !masteredSet.has(p.id)));
+      const learned = shuffle(pool.filter(p => masteredSet.has(p.id)));
+      const picked = [...unlearned, ...learned].slice(0, Math.min(state.fcSize, pool.length));
+      state.fcSessionCards = shuffle(picked);
+    }
+    state.fcMissedCards = [];
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    state.fcDone = false;
+    state.fcKnownInSession = 0;
+  }
+
+  // ===== RENDER ROOT =====
+  function render() {
+    if (!state.activeFormat) {
+      renderSectionOverview();
+    } else if (PHRASE_BANKS[state.activeFormat]) {
+      renderWritingFormatStudy();
+    } else {
+      renderSkillGuideStudy();
+    }
+  }
+
+  // ===== RENDER SECTION OVERVIEW =====
+  function renderSectionOverview() {
+    const sec = SECTIONS[state.section];
+    appRoot.innerHTML = `
+      <div class="section-hero">
+        <div>
+          <h2>${sec.title}</h2>
+          <p>${sec.subtitle}</p>
+        </div>
+        <a class="btn btn-sm" href="${ETS_LINKS.afterJan2026.url}" target="_blank" rel="noopener noreferrer">🔗 ETS公式練習問題（2026〜）</a>
+      </div>
+      <div class="format-grid">
+        ${sec.formats.map(f => `
+          <div class="format-card">
+            <div>
+              <div class="format-card-head">
+                <h3>${f.name}</h3>
+                ${f.priority ? `<span class="badge ${f.priority === '最優先' ? 'badge-amber' : 'badge-green'}">${f.priority}</span>` : ""}
+              </div>
+              <div class="format-meta">
+                ${f.meta.map(m => `<span class="badge">${m}</span>`).join("")}
+              </div>
+              <p class="format-desc">${f.summary}</p>
+            </div>
+            <div class="format-card-actions">
+              <button class="btn btn-primary" data-study="${f.id}" type="button">📖 勉強する</button>
+              <button class="btn" data-detail="${f.id}" type="button">📄 詳細・公式ソース</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    appRoot.querySelectorAll("[data-study]").forEach(btn => {
+      btn.addEventListener("click", () => enterFormatStudy(btn.dataset.study));
+    });
+    appRoot.querySelectorAll("[data-detail]").forEach(btn => {
+      btn.addEventListener("click", () => openDetailModal(btn.dataset.detail));
+    });
+  }
+
+  // ===== RENDER WRITING FORMAT STUDY =====
+  function renderWritingFormatStudy() {
+    const info = findFormat(state.activeFormat);
+    const fmt = info.format;
+    const hasPractice = Boolean(PROMPTS[fmt.id]);
+
+    appRoot.innerHTML = `
+      <div class="study-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="back-btn" id="btn-back" type="button">← ${info.sec.title}一覧へ</button>
+          <strong style="font-size:1.02rem;">${fmt.name}</strong>
+          <button class="btn btn-sm" id="btn-inline-detail" type="button">📄 詳細・公式ソース</button>
+        </div>
+        <div class="subtabs" id="study-mode-tabs">
+          <button class="pill-btn ${state.studyTab === 'drill' ? 'active' : ''}" data-mtab="drill">📖 ドリル・一覧</button>
+          <button class="pill-btn ${state.studyTab === 'flashcards' ? 'active' : ''}" data-mtab="flashcards">🃏 ランダム${state.fcSize}問</button>
+          ${hasPractice ? `<button class="pill-btn ${state.studyTab === 'practice' ? 'active' : ''}" data-mtab="practice">⏱️ 実戦演習</button>` : ""}
+          ${hasPractice ? `<button class="pill-btn ${state.studyTab === 'history' ? 'active' : ''}" data-mtab="history">🗂️ 履歴</button>` : ""}
+        </div>
+      </div>
+      <div id="study-content"></div>
+    `;
+
+    document.getElementById("btn-back").addEventListener("click", () => {
+      stopTimer();
+      state.activeFormat = null;
+      render();
+    });
+    document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
+    document.querySelectorAll("#study-mode-tabs .pill-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        stopTimer();
+        state.studyTab = b.dataset.mtab;
+        if (state.studyTab === "flashcards") {
+          initRandomFlashcards(fmt.id);
+        }
+        renderWritingFormatStudy();
+      });
     });
 
-    drillListContainer.innerHTML = "";
-    groups.forEach((list, groupName) => {
+    const contentEl = document.getElementById("study-content");
+    if (state.studyTab === "drill") renderDrillContent(contentEl, fmt.id);
+    else if (state.studyTab === "flashcards") renderFlashcardContent(contentEl, fmt.id);
+    else if (state.studyTab === "practice") renderPracticeContent(contentEl, fmt.id);
+    else if (state.studyTab === "history") renderHistoryContent(contentEl);
+  }
+
+  function renderDrillContent(container, formatId) {
+    const allPhrases = PHRASE_BANKS[formatId];
+    const groupNames = [...new Set(allPhrases.map(p => p.group))];
+    const filtered = state.selectedCategory === "ALL"
+      ? allPhrases
+      : allPhrases.filter(p => p.group === state.selectedCategory);
+    const bp = BLUEPRINTS[formatId];
+
+    // Group filtered
+    const grouped = new Map();
+    filtered.forEach(p => {
+      if (!grouped.has(p.group)) grouped.set(p.group, []);
+      grouped.get(p.group).push(p);
+    });
+
+    container.innerHTML = `
+      <div class="grid-2">
+        <div class="card ${state.redSheetOn ? 'red-sheet-on' : ''}" id="drill-card">
+          <h2>
+            <span>表現ドリル一覧（全${allPhrases.length}表現）</span>
+            <button class="btn-red-sheet ${state.redSheetOn ? 'active' : ''}" id="btn-red-sheet" type="button">
+              🟥 赤シート：${state.redSheetOn ? 'ON' : 'OFF'}
+            </button>
+          </h2>
+          <div class="cat-filter" id="cat-filter">
+            <button class="cat-pill ${state.selectedCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">すべて (${allPhrases.length})</button>
+            ${groupNames.map(g => `<button class="cat-pill ${state.selectedCategory === g ? 'active' : ''}" data-cat="${g}">${g}</button>`).join("")}
+          </div>
+          <div id="drill-rows"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>${bp.title}</h2>
+            <div class="step-list">
+              ${bp.steps.map(s => `<div class="step-item ${s.cls}"><div class="step-title">${s.t}</div><p class="step-desc">${s.d}</p></div>`).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <h2><span>${bp.modelTitle}</span><span class="badge badge-green">${bp.modelWords}</span></h2>
+            ${bp.legend.length ? `<div class="legend">${bp.legend.map(l => `<span class="${l.cls}">${l.t}</span>`).join("")}</div>` : ""}
+            <div class="model-box">${bp.modelHtml}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const drillCard = document.getElementById("drill-card");
+    const rowsEl = document.getElementById("drill-rows");
+    grouped.forEach((list, gName) => {
       const gDiv = document.createElement("div");
       gDiv.className = "drill-group";
-      gDiv.innerHTML = `<div class="drill-group-title">${groupName}</div>`;
-
+      gDiv.innerHTML = `<div class="drill-group-title">${gName}</div>`;
       list.forEach(p => {
         const row = document.createElement("div");
         row.className = "drill-item";
@@ -1007,11 +1520,8 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         `;
         const enBox = row.querySelector(".drill-en-box");
         enBox.addEventListener("click", () => {
-          if (redSheetOn) {
-            enBox.classList.toggle("peek");
-          } else {
-            navigator.clipboard.writeText(p.en).then(() => showToast("フレーズをコピーしました"));
-          }
+          if (state.redSheetOn) enBox.classList.toggle("peek");
+          else navigator.clipboard.writeText(p.en).then(() => showToast("フレーズをコピーしました"));
         });
         row.querySelector("[data-speak]").addEventListener("click", e => {
           e.stopPropagation();
@@ -1023,415 +1533,348 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         });
         gDiv.appendChild(row);
       });
-      drillListContainer.appendChild(gDiv);
+      rowsEl.appendChild(gDiv);
     });
 
-    // Blueprint & Model Answer
-    const bp = BLUEPRINTS[currentDrillTask];
-    blueprintCard.innerHTML = `
-      <h2>${bp.title}</h2>
-      <div class="step-list">
-        ${bp.steps.map(s => `<div class="step-item ${s.cls}"><div class="step-title">${s.t}</div><p class="step-desc">${s.d}</p></div>`).join("")}
+    document.getElementById("btn-red-sheet").addEventListener("click", () => {
+      state.redSheetOn = !state.redSheetOn;
+      renderDrillContent(container, formatId);
+    });
+    document.querySelectorAll("#cat-filter .cat-pill").forEach(b => {
+      b.addEventListener("click", () => {
+        state.selectedCategory = b.dataset.cat;
+        renderDrillContent(container, formatId);
+      });
+    });
+  }
+
+  function renderFlashcardContent(container, formatId) {
+    const pool = PHRASE_BANKS[formatId];
+    const masteredInFormat = pool.filter(p => masteredSet.has(p.id)).length;
+    const total = state.fcSessionCards.length;
+
+    let cardHtml = "";
+    if (state.fcDone || total === 0) {
+      cardHtml = `
+        <div class="fc-card">
+          <div class="fc-meta"><span class="badge badge-green">セッション完了</span></div>
+          <div class="fc-body">
+            <div class="fc-front-ja">🎉 ${total}問クリア！</div>
+            <div class="fc-front-hint" style="font-size:0.95rem;">今回「覚えた」：<strong>${state.fcKnownInSession} / ${total}</strong> 問</div>
+            <div class="fc-front-hint" style="margin-top:8px;">短い1セットお疲れさまでした！</div>
+          </div>
+        </div>
+        <div class="fc-done-actions">
+          <button class="btn btn-primary" id="fc-next-set" type="button" style="padding:12px;">🔁 次のランダム${state.fcSize}問をやる</button>
+          ${state.fcMissedCards.length ? `<button class="btn" id="fc-retry-missed" type="button" style="padding:11px;">😅 今回「まだ」だった${state.fcMissedCards.length}問だけ復習</button>` : ""}
+        </div>
+      `;
+    } else {
+      const card = state.fcSessionCards[state.fcIndex];
+      cardHtml = `
+        <div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" id="fc-card-box">
+          <div class="fc-meta">
+            <span class="badge">${card.group}${masteredSet.has(card.id) ? " ✓" : ""}</span>
+            <button class="btn btn-sm" id="fc-speak" type="button">🔊 発音</button>
+          </div>
+          <div class="fc-body">
+            ${!state.fcFlipped ? `
+              <div class="fc-front-ja">${card.ja}</div>
+              <div class="fc-front-hint">ヒント：${card.hint}</div>
+            ` : `
+              <div class="fc-back-en">${card.en}</div>
+              <div class="fc-back-ex"><strong>例文：</strong>${card.ex}</div>
+            `}
+          </div>
+          <div class="fc-tap-note">${state.fcFlipped ? "「まだ」か「覚えた」を選んで次へ" : "タップ（または Space）で英語を表示"}</div>
+        </div>
+        <div class="fc-actions">
+          <button class="fc-btn-again" id="fc-again" type="button">😅 まだ</button>
+          <button class="fc-btn-know" id="fc-know" type="button">✅ 覚えた</button>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="fc-wrap">
+        <div class="fc-top">
+          <div class="subtabs" id="fc-size-pills">
+            ${[3, 5, 8].map(n => `<button class="pill-btn ${state.fcSize === n ? 'active' : ''}" data-sz="${n}">${n}問</button>`).join("")}
+          </div>
+          <span class="badge badge-green">この形式の累計習得 ${masteredInFormat} / ${pool.length}</span>
+        </div>
+        <div class="fc-top">
+          <span class="muted">${state.fcDone ? `完了（${total} / ${total} 問）` : `${state.fcIndex + 1} / ${total} 問目`}</span>
+          <button class="btn btn-sm" id="fc-reroll" type="button">🎲 別のランダム出題</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${state.fcDone ? 100 : Math.round((state.fcIndex / Math.max(total, 1)) * 100)}%;"></div></div>
+        ${cardHtml}
+        <div class="fc-footer">
+          <span class="muted">PC: Space=めくる / 1=まだ / 2=覚えた</span>
+          <button class="btn btn-sm" id="fc-reset-mastered" type="button">習得リセット</button>
+        </div>
       </div>
     `;
-    modelCard.innerHTML = `
-      <h2><span>${bp.modelTitle}</span><span class="badge" style="background:var(--green-soft);color:var(--green);">${bp.modelWords}</span></h2>
-      <div class="legend">${bp.legend.map(l => `<span class="${l.cls}">${l.t}</span>`).join("")}</div>
-      <div class="model-box">${bp.modelHtml}</div>
+
+    document.querySelectorAll("#fc-size-pills .pill-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        state.fcSize = Number(b.dataset.sz);
+        initRandomFlashcards(formatId);
+        renderWritingFormatStudy();
+      });
+    });
+    document.getElementById("fc-reroll").addEventListener("click", () => {
+      initRandomFlashcards(formatId);
+      renderFlashcardContent(container, formatId);
+    });
+    document.getElementById("fc-reset-mastered").addEventListener("click", () => {
+      if (confirm("この形式の累計習得をリセットしますか？")) {
+        pool.forEach(p => masteredSet.delete(p.id));
+        saveMastered();
+        initRandomFlashcards(formatId);
+        renderFlashcardContent(container, formatId);
+      }
+    });
+
+    if (state.fcDone) {
+      document.getElementById("fc-next-set").addEventListener("click", () => {
+        initRandomFlashcards(formatId);
+        renderFlashcardContent(container, formatId);
+      });
+      const retryBtn = document.getElementById("fc-retry-missed");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          initRandomFlashcards(formatId, state.fcMissedCards);
+          renderFlashcardContent(container, formatId);
+        });
+      }
+    } else if (total > 0) {
+      document.getElementById("fc-card-box").addEventListener("click", e => {
+        if (e.target.closest("#fc-speak")) return;
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcardContent(container, formatId);
+      });
+      document.getElementById("fc-speak").addEventListener("click", e => {
+        e.stopPropagation();
+        speakEnglish(state.fcSessionCards[state.fcIndex].ex);
+      });
+      document.getElementById("fc-again").addEventListener("click", () => handleFcAnswer(false, container, formatId));
+      document.getElementById("fc-know").addEventListener("click", () => handleFcAnswer(true, container, formatId));
+    }
+  }
+
+  function handleFcAnswer(known, container, formatId) {
+    const card = state.fcSessionCards[state.fcIndex];
+    if (known) { masteredSet.add(card.id); state.fcKnownInSession += 1; }
+    else { masteredSet.delete(card.id); state.fcMissedCards.push(card); }
+    saveMastered();
+    state.fcIndex += 1;
+    state.fcFlipped = false;
+    if (state.fcIndex >= state.fcSessionCards.length) state.fcDone = true;
+    renderFlashcardContent(container, formatId);
+  }
+
+  function renderPracticeContent(container, formatId) {
+    const list = PROMPTS[formatId] || [];
+    const p = list[state.practicePromptIdx] || list[0];
+    stopTimer();
+    remainingSec = p.seconds;
+    elapsedSec = 0;
+
+    container.innerHTML = `
+      <div class="toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="p-select" class="prompt-select">
+            ${list.map((item, i) => `<option value="${i}" ${i === state.practicePromptIdx ? 'selected' : ''}>${item.title}</option>`).join("")}
+          </select>
+          <span class="stat-chip" id="wc-chip">0 words（目安 ${p.minWords}〜${p.maxWords}）</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="timer-display" id="t-disp">${formatTime(remainingSec)}</div>
+          <button class="btn btn-primary" id="t-start" type="button">▶ スタート</button>
+          <button class="btn" id="t-reset" type="button">↺ リセット</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2><span>設問</span><span class="badge">${p.type}</span></h2>
+            <div class="prompt-text">${p.body}</div>
+            <h3>必須チェック</h3>
+            <ul class="checklist">
+              ${p.checks.map((c, i) => `<li><input type="checkbox" id="c-${i}"><label for="c-${i}">${c}</label></li>`).join("")}
+            </ul>
+          </div>
+          <div class="card">
+            <h2><span>ヒント（型・フレーズ）</span><button class="btn btn-sm" id="h-toggle" type="button">👁️ 表示する</button></h2>
+            <div id="h-box" style="display:none;font-size:0.85rem;">${p.hint}</div>
+            <p class="muted" id="h-closed" style="margin:0;">本番感覚で書くときは閉じたまま。最初は開いて型を見ながら書いてOKです。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span>あなたの答案</span><span class="muted" id="el-label">経過: 00:00</span></h2>
+          <textarea id="p-editor" class="editor" placeholder="ここに英語で入力してください..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green" id="p-copy" type="button">📋 添削用にコピー</button>
+              <button class="btn" id="p-save" type="button">💾 ローカル保存</button>
+            </div>
+            <button class="btn btn-sm" id="p-clear" type="button">クリア</button>
+          </div>
+        </div>
+      </div>
     `;
-  }
 
-  btnRedSheet.addEventListener("click", () => {
-    redSheetOn = !redSheetOn;
-    drillListCard.classList.toggle("red-sheet-on", redSheetOn);
-    btnRedSheet.classList.toggle("active", redSheetOn);
-    btnRedSheet.textContent = redSheetOn ? "🟥 赤シートで隠す：ON" : "🟥 赤シートで隠す：OFF";
-    drillListCard.querySelectorAll(".drill-en-box").forEach(b => b.classList.remove("peek"));
-    drillHintNote.textContent = redSheetOn
-      ? "赤シートON：赤い部分をタップして答え確認"
-      : "一覧で眺める → 慣れたら赤シートON";
-  });
+    const tDisp = document.getElementById("t-disp");
+    const elLabel = document.getElementById("el-label");
+    const tStart = document.getElementById("t-start");
+    const editor = document.getElementById("p-editor");
+    const wcChip = document.getElementById("wc-chip");
 
-  document.querySelectorAll("#drill-subtabs .pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#drill-subtabs .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentDrillTask = btn.dataset.task;
-      renderDrill();
-    });
-  });
-
-  renderDrill();
-
-  // ===== FLASHCARDS (RANDOM MINI-SESSION) =====
-  const FC_STORAGE_KEY = "toefl_fc_mastered_v1";
-  function loadMastered() {
-    try { return new Set(JSON.parse(localStorage.getItem(FC_STORAGE_KEY) || "[]")); }
-    catch { return new Set(); }
-  }
-  function saveMastered(set) {
-    localStorage.setItem(FC_STORAGE_KEY, JSON.stringify([...set]));
-  }
-
-  let masteredSet = loadMastered();
-  let fcDeck = "all";
-  let fcSessionSize = 5;
-  let fcSessionCards = [];
-  let fcMissedCards = [];
-  let fcIndex = 0;
-  let fcFlipped = false;
-  let fcDone = false;
-  let fcKnownInSession = 0;
-
-  const fcCardEl = document.getElementById("fc-card");
-  const fcBodyEl = document.getElementById("fc-body");
-  const fcCatEl = document.getElementById("fc-category");
-  const fcTapNoteEl = document.getElementById("fc-tap-note");
-  const fcCounterEl = document.getElementById("fc-counter");
-  const fcMasteredBadge = document.getElementById("fc-mastered-badge");
-  const fcProgressEl = document.getElementById("fc-progress");
-  const fcSpeakBtn = document.getElementById("fc-speak-btn");
-  const fcActionsEl = document.getElementById("fc-actions");
-  const fcDoneActionsEl = document.getElementById("fc-done-actions");
-  const fcBtnRetryMissed = document.getElementById("fc-btn-retry-missed");
-
-  function startRandomSession(customCards = null) {
-    if (customCards) {
-      fcSessionCards = shuffleArray(customCards);
-    } else {
-      const pool = fcDeck === "all" ? PHRASES.slice() : PHRASES.filter(p => p.deck === fcDeck);
-      const unlearned = shuffleArray(pool.filter(p => !masteredSet.has(p.id)));
-      const learned = shuffleArray(pool.filter(p => masteredSet.has(p.id)));
-      // Prioritize unlearned cards, then fill with learned cards up to sessionSize
-      const combined = [...unlearned, ...learned];
-      fcSessionCards = shuffleArray(combined.slice(0, Math.min(fcSessionSize, combined.length)));
+    function updateTimer() {
+      tDisp.textContent = formatTime(remainingSec);
+      tDisp.classList.toggle("warning", remainingSec <= 60 && remainingSec >= 0);
+      tDisp.classList.toggle("over", remainingSec < 0);
+      elLabel.textContent = "経過: " + formatTime(elapsedSec);
     }
-    fcMissedCards = [];
-    fcIndex = 0;
-    fcFlipped = false;
-    fcDone = false;
-    fcKnownInSession = 0;
-    renderFlashcard();
+    function getWc() {
+      const t = editor.value.trim();
+      return t ? t.split(/\s+/).length : 0;
+    }
+
+    editor.addEventListener("input", () => {
+      const wc = getWc();
+      wcChip.textContent = `${wc} words（目安 ${p.minWords}〜${p.maxWords}）`;
+      wcChip.classList.toggle("in-range", wc >= p.minWords && wc <= p.maxWords + 25);
+    });
+
+    tStart.addEventListener("click", () => {
+      if (timerInterval) { stopTimer(); tStart.textContent = "▶ スタート"; return; }
+      tStart.textContent = "⏸ 一時停止";
+      timerInterval = setInterval(() => { remainingSec -= 1; elapsedSec += 1; updateTimer(); }, 1000);
+    });
+    document.getElementById("t-reset").addEventListener("click", () => {
+      stopTimer(); tStart.textContent = "▶ スタート"; remainingSec = p.seconds; elapsedSec = 0; updateTimer();
+    });
+    document.getElementById("p-select").addEventListener("change", e => {
+      state.practicePromptIdx = Number(e.target.value);
+      renderPracticeContent(container, formatId);
+    });
+    document.getElementById("h-toggle").addEventListener("click", e => {
+      const box = document.getElementById("h-box");
+      const closed = document.getElementById("h-closed");
+      const show = box.style.display === "none";
+      box.style.display = show ? "block" : "none";
+      closed.style.display = show ? "none" : "block";
+      e.target.textContent = show ? "🙈 隠す" : "👁️ 表示する";
+    });
+    document.getElementById("p-clear").addEventListener("click", () => {
+      if (!editor.value || confirm("入力中の答案をクリアしますか？")) { editor.value = ""; editor.dispatchEvent(new Event("input")); }
+    });
+    document.getElementById("p-copy").addEventListener("click", () => {
+      stopTimer(); tStart.textContent = "▶ スタート";
+      const txt = `【タスク】${p.type}（${p.title}）\n【実測時間】${formatTime(elapsedSec)} / 制限 ${formatTime(p.seconds)}\n【語数】${getWc()} words\n\n【設問】\n${p.body}\n${p.checks.map(c => "- " + c).join("\n")}\n\n【答案】\n${editor.value.trim() || "(未入力)"}`;
+      navigator.clipboard.writeText(txt).then(() => showToast("添削用フォーマットでコピーしました！"));
+    });
+    document.getElementById("p-save").addEventListener("click", () => {
+      if (!editor.value.trim()) { showToast("答案が空です"); return; }
+      stopTimer(); tStart.textContent = "▶ スタート";
+      const hist = JSON.parse(localStorage.getItem(HIST_STORAGE_KEY) || "[]");
+      hist.unshift({ date: new Date().toLocaleString("ja-JP"), title: p.title, elapsed: formatTime(elapsedSec), words: getWc(), text: editor.value.trim() });
+      localStorage.setItem(HIST_STORAGE_KEY, JSON.stringify(hist));
+      showToast("ローカルに保存しました");
+    });
   }
 
-  function renderFlashcard() {
-    fcMasteredBadge.textContent = `累計習得 ${masteredSet.size} / ${PHRASES.length}`;
-    const total = fcSessionCards.length;
+  function renderHistoryContent(container) {
+    const hist = JSON.parse(localStorage.getItem(HIST_STORAGE_KEY) || "[]");
+    container.innerHTML = `
+      <div class="card">
+        <h2><span>保存した答案ログ</span><button class="btn btn-sm" id="h-clear-all" type="button">履歴を全消去</button></h2>
+        <div id="h-items"></div>
+      </div>
+    `;
+    const itemsEl = document.getElementById("h-items");
+    if (!hist.length) {
+      itemsEl.innerHTML = `<p class="muted">まだ保存された答案はありません。</p>`;
+    } else {
+      hist.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `<div class="history-meta"><strong>${item.title}</strong><span>${item.date} ｜ 実測 ${item.elapsed} ｜ ${item.words} words</span></div><p class="history-body"></p>`;
+        div.querySelector(".history-body").textContent = item.text;
+        itemsEl.appendChild(div);
+      });
+    }
+    document.getElementById("h-clear-all").addEventListener("click", () => {
+      if (confirm("保存した答案履歴をすべて削除しますか？")) {
+        localStorage.removeItem(HIST_STORAGE_KEY);
+        renderHistoryContent(container);
+      }
+    });
+  }
 
-    if (fcDone || total === 0) {
-      fcCounterEl.textContent = `完了（${total} / ${total} 問）`;
-      fcProgressEl.style.width = "100%";
-      fcCatEl.textContent = "セッション完了";
-      fcSpeakBtn.style.visibility = "hidden";
-      fcCardEl.classList.remove("flipped");
-      fcBodyEl.innerHTML = `
-        <div class="fc-front-ja">🎉 ${total}問クリア！</div>
-        <div class="fc-front-hint" style="font-size:0.95rem;margin-top:4px;">
-          今回「覚えた」：<strong>${fcKnownInSession} / ${total}</strong> 問
+  // ===== RENDER LISTENING / SPEAKING GUIDE STUDY =====
+  function renderSkillGuideStudy() {
+    const info = findFormat(state.activeFormat);
+    const fmt = info.format;
+    const guide = SKILL_GUIDES[fmt.id];
+    const d = fmt.details;
+
+    appRoot.innerHTML = `
+      <div class="study-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="back-btn" id="btn-back" type="button">← ${info.sec.title}一覧へ</button>
+          <strong style="font-size:1.05rem;">${fmt.name}</strong>
+          <button class="btn btn-sm" id="btn-inline-detail" type="button">📄 詳細・公式ソース</button>
         </div>
-        <div class="fc-front-hint" style="margin-top:10px;">
-          短い1セットお疲れさまでした。ここで終わっても、もう1セット回してもOKです。
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>${guide.title}</h2>
+          <ol class="guide-list">
+            ${guide.steps.map(s => `<li>${s}</li>`).join("")}
+          </ol>
+          <h3>振り返りチェックポイント</h3>
+          <ul class="checklist">
+            ${guide.checklist.map((c, i) => `<li><input type="checkbox" id="g-${i}"><label for="g-${i}">${c}</label></li>`).join("")}
+          </ul>
         </div>
-      `;
-      fcTapNoteEl.textContent = "";
-      fcActionsEl.style.display = "none";
-      fcDoneActionsEl.style.display = "flex";
-      fcBtnRetryMissed.style.display = fcMissedCards.length > 0 ? "inline-flex" : "none";
-      return;
-    }
-
-    fcSpeakBtn.style.visibility = "visible";
-    fcActionsEl.style.display = "grid";
-    fcDoneActionsEl.style.display = "none";
-
-    const card = fcSessionCards[fcIndex];
-    fcCounterEl.textContent = `${fcIndex + 1} / ${total} 問目`;
-    fcProgressEl.style.width = `${Math.round((fcIndex / total) * 100)}%`;
-    fcCatEl.textContent = card.cat + (masteredSet.has(card.id) ? " ✓" : "");
-
-    if (!fcFlipped) {
-      fcCardEl.classList.remove("flipped");
-      fcBodyEl.innerHTML = `
-        <div class="fc-front-ja">${card.ja}</div>
-        <div class="fc-front-hint">ヒント：${card.hint}</div>
-      `;
-      fcTapNoteEl.textContent = "タップ（または Space）で英語を表示";
-    } else {
-      fcCardEl.classList.add("flipped");
-      fcBodyEl.innerHTML = `
-        <div class="fc-back-en">${card.en}</div>
-        <div class="fc-back-ex"><strong>例文：</strong>${card.ex}</div>
-      `;
-      fcTapNoteEl.textContent = "「まだ」か「覚えた」を選んで次へ";
-    }
+        <div class="card">
+          <h2>ETS公式教材・ソース</h2>
+          <p class="muted" style="margin-top:-4px;margin-bottom:12px;">この形式の練習は、ETS公式の2026年1月以降対応の音声・サンプル問題を軸に進めます。</p>
+          <div class="source-list">
+            ${d.sources.map(src => `<a class="source-link" href="${src.url}" target="_blank" rel="noopener noreferrer">🔗 ${src.label}</a>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("btn-back").addEventListener("click", () => { state.activeFormat = null; render(); });
+    document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
   }
 
-  fcCardEl.addEventListener("click", e => {
-    if (e.target.closest("#fc-speak-btn") || fcDone) return;
-    fcFlipped = !fcFlipped;
-    renderFlashcard();
-  });
-
-  fcSpeakBtn.addEventListener("click", e => {
-    e.stopPropagation();
-    if (fcDone || !fcSessionCards.length) return;
-    speakEnglish(fcSessionCards[fcIndex].ex);
-  });
-
-  function answerCard(known) {
-    if (fcDone || !fcSessionCards.length) return;
-    const card = fcSessionCards[fcIndex];
-    if (known) {
-      masteredSet.add(card.id);
-      fcKnownInSession += 1;
-    } else {
-      masteredSet.delete(card.id);
-      fcMissedCards.push(card);
-    }
-    saveMastered(masteredSet);
-    fcIndex += 1;
-    fcFlipped = false;
-    if (fcIndex >= fcSessionCards.length) {
-      fcDone = true;
-    }
-    renderFlashcard();
-  }
-
-  document.getElementById("fc-btn-again").addEventListener("click", () => answerCard(false));
-  document.getElementById("fc-btn-know").addEventListener("click", () => answerCard(true));
-  document.getElementById("fc-btn-next-set").addEventListener("click", () => startRandomSession());
-  document.getElementById("fc-btn-new-random").addEventListener("click", () => {
-    startRandomSession();
-    showToast(`新しいランダム${fcSessionSize}問を出題しました`);
-  });
-  fcBtnRetryMissed.addEventListener("click", () => startRandomSession(fcMissedCards));
-
-  document.getElementById("fc-btn-reset").addEventListener("click", () => {
-    if (confirm("累計の習得状況をリセットしますか？")) {
-      masteredSet = new Set();
-      saveMastered(masteredSet);
-      startRandomSession();
-      showToast("累計習得をリセットしました");
-    }
-  });
-
-  document.querySelectorAll("#fc-deck-tabs .pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#fc-deck-tabs .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      fcDeck = btn.dataset.deck;
-      startRandomSession();
-    });
-  });
-
-  document.querySelectorAll("#fc-size-tabs .pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#fc-size-tabs .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      fcSessionSize = Number(btn.dataset.size);
-      startRandomSession();
-    });
-  });
-
+  // Keyboard shortcuts for flashcards
   document.addEventListener("keydown", e => {
-    const fcActive = document.getElementById("view-flashcards").classList.contains("active");
-    if (!fcActive || fcDone || ["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+    if (!state.activeFormat || state.studyTab !== "flashcards" || state.fcDone) return;
+    if (["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+    const contentEl = document.getElementById("study-content");
+    if (!contentEl) return;
     if (e.code === "Space") {
       e.preventDefault();
-      fcFlipped = !fcFlipped;
-      renderFlashcard();
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcardContent(contentEl, state.activeFormat);
     } else if (e.key === "1") {
-      answerCard(false);
+      handleFcAnswer(false, contentEl, state.activeFormat);
     } else if (e.key === "2") {
-      answerCard(true);
+      handleFcAnswer(true, contentEl, state.activeFormat);
     }
   });
 
-  startRandomSession();
-
-  // ===== PRACTICE LOGIC =====
-  const promptSelect = document.getElementById("prompt-select");
-  const promptBody = document.getElementById("prompt-body");
-  const promptChecklist = document.getElementById("prompt-checklist");
-  const promptTypeBadge = document.getElementById("prompt-type-badge");
-  const hintBox = document.getElementById("hint-box");
-  const hintClosedMsg = document.getElementById("hint-closed-msg");
-  const btnToggleHint = document.getElementById("btn-toggle-hint");
-  const editor = document.getElementById("editor");
-  const wordCountChip = document.getElementById("word-count-chip");
-  const timerDisplay = document.getElementById("timer-display");
-  const elapsedLabel = document.getElementById("elapsed-label");
-  const btnStart = document.getElementById("btn-start");
-  const btnReset = document.getElementById("btn-reset");
-
-  PROMPTS.forEach((p, idx) => {
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = p.title;
-    promptSelect.appendChild(opt);
-  });
-
-  let currentPrompt = PROMPTS[0];
-  let remainingSec = currentPrompt.seconds;
-  let elapsedSec = 0;
-  let intervalId = null;
-
-  function formatTime(sec) {
-    const sign = sec < 0 ? "-" : "";
-    const abs = Math.abs(sec);
-    return sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
-  }
-
-  function updateTimerUI() {
-    timerDisplay.textContent = formatTime(remainingSec);
-    timerDisplay.classList.remove("warning", "over");
-    if (remainingSec < 0) timerDisplay.classList.add("over");
-    else if (remainingSec <= 60) timerDisplay.classList.add("warning");
-    elapsedLabel.textContent = "経過: " + formatTime(elapsedSec);
-  }
-
-  function countWords(text) {
-    const t = text.trim();
-    return t ? t.split(/\s+/).length : 0;
-  }
-
-  function updateWordCount() {
-    const wc = countWords(editor.value);
-    wordCountChip.textContent = `${wc} words（目安 ${currentPrompt.minWords}〜${currentPrompt.maxWords}）`;
-    wordCountChip.classList.toggle("in-range", wc >= currentPrompt.minWords && wc <= currentPrompt.maxWords + 25);
-  }
-
-  function stopTimer() {
-    if (intervalId) { clearInterval(intervalId); intervalId = null; }
-    btnStart.textContent = "▶ スタート";
-  }
-
-  function loadPrompt(idx) {
-    stopTimer();
-    currentPrompt = PROMPTS[idx];
-    remainingSec = currentPrompt.seconds;
-    elapsedSec = 0;
-    promptTypeBadge.textContent = currentPrompt.type;
-    promptBody.textContent = currentPrompt.body;
-    promptChecklist.innerHTML = "";
-    currentPrompt.checks.forEach((c, i) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<input type="checkbox" id="chk-${i}"><label for="chk-${i}">${c}</label>`;
-      promptChecklist.appendChild(li);
-    });
-    hintBox.innerHTML = currentPrompt.hint;
-    hintBox.style.display = "none";
-    hintClosedMsg.style.display = "block";
-    btnToggleHint.textContent = "👁️ 表示する";
-    updateTimerUI();
-    updateWordCount();
-  }
-
-  btnStart.addEventListener("click", () => {
-    if (intervalId) { stopTimer(); return; }
-    btnStart.textContent = "⏸ 一時停止";
-    intervalId = setInterval(() => {
-      remainingSec -= 1;
-      elapsedSec += 1;
-      updateTimerUI();
-    }, 1000);
-  });
-
-  btnReset.addEventListener("click", () => {
-    stopTimer();
-    remainingSec = currentPrompt.seconds;
-    elapsedSec = 0;
-    updateTimerUI();
-  });
-
-  promptSelect.addEventListener("change", e => loadPrompt(Number(e.target.value)));
-  editor.addEventListener("input", updateWordCount);
-
-  btnToggleHint.addEventListener("click", () => {
-    const isHidden = hintBox.style.display === "none";
-    hintBox.style.display = isHidden ? "block" : "none";
-    hintClosedMsg.style.display = isHidden ? "none" : "block";
-    btnToggleHint.textContent = isHidden ? "🙈 隠す" : "👁️ 表示する";
-  });
-
-  document.getElementById("btn-clear").addEventListener("click", () => {
-    if (!editor.value || confirm("入力中の答案をクリアしますか？")) {
-      editor.value = "";
-      updateWordCount();
-    }
-  });
-
-  document.getElementById("btn-copy-review").addEventListener("click", () => {
-    stopTimer();
-    const wc = countWords(editor.value);
-    const formatted = `【タスク】${currentPrompt.type}（${currentPrompt.title}）
-【実測時間】${formatTime(elapsedSec)} / 制限 ${formatTime(currentPrompt.seconds)}
-【語数】${wc} words
-
-【設問】
-${currentPrompt.body}
-${currentPrompt.checks.map(c => "- " + c).join("\n")}
-
-【答案】
-${editor.value.trim() || "(未入力)"}`;
-    navigator.clipboard.writeText(formatted).then(() => showToast("添削用フォーマットでコピーしました！"));
-  });
-
-  // History
-  const STORAGE_KEY = "toefl_writing_trainer_history_v1";
-  function getHistory() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-    catch { return []; }
-  }
-  document.getElementById("btn-save").addEventListener("click", () => {
-    const text = editor.value.trim();
-    if (!text) { showToast("答案が空です"); return; }
-    stopTimer();
-    const list = getHistory();
-    list.unshift({
-      date: new Date().toLocaleString("ja-JP"),
-      title: currentPrompt.title,
-      type: currentPrompt.type,
-      elapsed: formatTime(elapsedSec),
-      words: countWords(text),
-      text
-    });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    showToast("答案をローカルに保存しました");
-  });
-
-  function renderHistory() {
-    const list = getHistory();
-    const container = document.getElementById("history-list");
-    if (!list.length) {
-      container.innerHTML = `<p class="muted">まだ保存された答案はありません。</p>`;
-      return;
-    }
-    container.innerHTML = "";
-    list.forEach(item => {
-      const div = document.createElement("div");
-      div.className = "history-item";
-      div.innerHTML = `
-        <div class="history-meta">
-          <strong>${item.title}</strong>
-          <span>${item.date} ｜ 実測 ${item.elapsed} ｜ ${item.words} words</span>
-        </div>
-        <p class="history-body"></p>
-      `;
-      div.querySelector(".history-body").textContent = item.text;
-      container.appendChild(div);
-    });
-  }
-
-  document.getElementById("btn-clear-history").addEventListener("click", () => {
-    if (confirm("保存した答案履歴をすべて削除しますか？")) {
-      localStorage.removeItem(STORAGE_KEY);
-      renderHistory();
-      showToast("履歴を消去しました");
-    }
-  });
-
-  loadPrompt(0);
+  // Initial render
+  render();
 </script>
 </body>
 </html>
