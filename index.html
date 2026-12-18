@@ -2307,7 +2307,10 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     done: false,
     okCount: 0,
     recording: false,
-    audioUrl: null
+    audioUrl: null,
+    transcript: "",
+    recStartMs: 0,
+    recDurationSec: 0
   };
 
   let ivState = {
@@ -2319,7 +2322,9 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     speakingPrompt: false,
     recording: false,
     done: false,
-    recordings: [null, null, null, null]
+    recordings: [null, null, null, null],
+    transcripts: ["", "", "", ""],
+    durations: [0, 0, 0, 0]
   };
   let ivStream = null;
   let ivAbortFlag = false;
@@ -2327,6 +2332,130 @@ Sora: In-person seminars are much better because spontaneous discussions after t
   let activeMediaRecorder = null;
   let activeAudioChunks = [];
   let sharedAudioCtx = null;
+  let activeRecognizer = null;
+
+  function startSpeechRecognizer(onUpdate) {
+    stopSpeechRecognizer();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      const rec = new SR();
+      rec.lang = "en-US";
+      rec.continuous = true;
+      rec.interimResults = true;
+      let finalText = "";
+      rec.onresult = e => {
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += t + " ";
+          else interim += t;
+        }
+        onUpdate((finalText + interim).trim());
+      };
+      rec.onerror = () => {};
+      rec.start();
+      activeRecognizer = rec;
+    } catch {}
+  }
+
+  function stopSpeechRecognizer() {
+    if (activeRecognizer) {
+      try { activeRecognizer.stop(); } catch {}
+      activeRecognizer = null;
+    }
+  }
+
+  const FUNCTION_WORDS = new Set(["a","an","the","in","on","at","to","for","of","by","with","from","as","is","are","was","were","be","been","has","have","had","will","would","should","can","could","may","might","must","that","which","who","their","your","our","his","her","its"]);
+
+  function normWords(s) {
+    return (s || "").toLowerCase().replace(/[^a-z0-9'\s-]/g, " ").split(/\s+/).filter(Boolean);
+  }
+
+  function buildLrFeedbackHtml(expected, spoken, durationSec, focus) {
+    const expRaw = expected.split(/\s+/);
+    const expNorm = expRaw.map(w => w.toLowerCase().replace(/[^a-z0-9'-]/g, ""));
+    const spkNorm = normWords(spoken);
+
+    if (!spkNorm.length) {
+      return `
+        <div class="bs-feedback ok" style="margin-top:0;margin-bottom:12px;">
+          <strong>📋 フィードバック（録音 ${durationSec}秒）</strong>
+          <div style="margin-top:4px;">上の音声を再生しながら、特に <strong>${focus}</strong> の冠詞・前置詞・語尾（-s/-ed）が落ちていないか確認してください。</div>
+          <div class="muted" style="margin-top:4px;">※このブラウザでは録音と同時の自動文字起こしが取得できなかったため、録音再生で照合します。</div>
+        </div>
+      `;
+    }
+
+    // Greedy sequential match
+    let pos = 0;
+    let matched = 0;
+    const missedFunc = [];
+    const tokensHtml = expRaw.map((orig, i) => {
+      const target = expNorm[i];
+      let foundAt = -1;
+      for (let j = pos; j < Math.min(pos + 4, spkNorm.length); j++) {
+        if (spkNorm[j] === target) { foundAt = j; break; }
+      }
+      if (foundAt !== -1) {
+        matched += 1;
+        pos = foundAt + 1;
+        return `<span style="color:var(--green);font-weight:700;">${orig}</span>`;
+      } else {
+        if (FUNCTION_WORDS.has(target)) missedFunc.push(orig);
+        return `<span style="color:var(--rose);text-decoration:line-through;font-weight:700;">${orig}</span>`;
+      }
+    }).join(" ");
+
+    const pct = Math.round((matched / Math.max(expNorm.length, 1)) * 100);
+    const isGood = pct >= 85;
+    const advice = pct === 100
+      ? "完璧な一致です！このリズムとチャンク感覚をキープしましょう。"
+      : missedFunc.length
+        ? `機能語（<strong>${[...new Set(missedFunc)].join(", ")}</strong>）が落ちています。意味の塊ごとにもう1回だけ声に出して修正しましょう。`
+        : "赤線の語が抜けたか、発音が別語として認識されています。録音を聞いて確認しましょう。";
+
+    return `
+      <div class="bs-feedback ${isGood ? 'ok' : 'ng'}" style="margin-top:0;margin-bottom:12px;">
+        <strong>📊 自動フィードバック：一致率 ${pct}%（${matched}/${expNorm.length}語 ｜ ${durationSec}秒）</strong>
+        <div style="margin-top:6px;font-size:0.98rem;line-height:1.6;">${tokensHtml}</div>
+        <div style="margin-top:6px;font-size:0.82rem;"><strong>認識された発話：</strong>${spoken}</div>
+        <div style="margin-top:4px;font-size:0.84rem;"><strong>💡 アドバイス：</strong>${advice}</div>
+      </div>
+    `;
+  }
+
+  function buildInterviewFeedbackHtml(spoken, durationSec) {
+    const words = normWords(spoken);
+    const wc = words.length;
+    const wpm = durationSec > 0 && wc > 0 ? Math.round((wc / durationSec) * 60) : 0;
+    const fillers = (spoken.toLowerCase().match(/\b(um|uh|er|like|you know)\b/g) || []).length;
+    const hasReason = /\b(because|since|so that|reason|first|second|for example|for instance|personally|in my opinion|however|although)\b/i.test(spoken);
+
+    const tips = [];
+    if (durationSec < 20) tips.push(`発話時間が短め（${durationSec}秒）です。「結論 → 理由 → 短い具体例」でもう1〜2文足すと安定します。`);
+    else if (durationSec <= 45) tips.push(`発話時間（${durationSec}秒）はちょうど良いボリュームです。`);
+
+    if (wc > 0) {
+      if (wpm < 95) tips.push(`ペース（約${wpm} wpm / ${wc}語）はややゆっくりめ。詰まらず平易な語で言い切る意識をするとさらに伸びます。`);
+      else if (wpm <= 165) tips.push(`ペース（約${wpm} wpm / ${wc}語）は自然で聞き取りやすい理想帯です。`);
+      else tips.push(`ペース（約${wpm} wpm / ${wc}語）がやや速め。区切りで一呼吸置くと明瞭さが上がります。`);
+
+      if (fillers >= 3) tips.push(`フィラー（um / like 等）が ${fillers} 回検出されました。つなぎの間は短い無音でOKです。`);
+      if (hasReason) tips.push("理由・具体例のつなぎ語が入っており、構成が明確です。");
+      else tips.push("because / for example などのつなぎ語を1つ入れると、面接官に論理が伝わりやすくなります。");
+    } else {
+      tips.push("録音音声を再生し、①最初の1文で質問に直接答えられたか ②理由＋具体例が入ったか を確認しましょう。");
+    }
+
+    return `
+      <div style="background:var(--surface-subtle);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:0.81rem;">
+        <div style="font-weight:700;margin-bottom:4px;">📊 フィードバック（${durationSec}秒${wc ? ` ／ ${wc}語 ／ 約${wpm} wpm` : ''}）</div>
+        ${spoken ? `<div class="muted" style="margin-bottom:5px;">書き起こし：${spoken}</div>` : ""}
+        <ul style="margin:0;padding-left:16px;">${tips.map(t => `<li>${t}</li>`).join("")}</ul>
+      </div>
+    `;
+  }
 
   function unlockAudioCtx() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2411,25 +2540,32 @@ Sora: In-person seminars are much better because spontaneous discussions after t
 
     targetState.speakingPrompt = true;
     targetState.recording = false;
+    targetState.transcript = "";
+    targetState.recDurationSec = 0;
     if (targetState.audioUrl) { URL.revokeObjectURL(targetState.audioUrl); targetState.audioUrl = null; }
 
     targetState.playedVoice = speakWithAccent(text, accentPref, rate, () => {
       targetState.speakingPrompt = false;
       playBeep(880, 120);
       activeAudioChunks = [];
+      targetState.recStartMs = Date.now();
       activeMediaRecorder = new MediaRecorder(stream);
       activeMediaRecorder.ondataavailable = e => { if (e.data.size > 0) activeAudioChunks.push(e.data); };
       activeMediaRecorder.onstop = () => {
+        stopSpeechRecognizer();
         stream.getTracks().forEach(t => t.stop());
         const blob = new Blob(activeAudioChunks, { type: activeMediaRecorder.mimeType || "audio/webm" });
         if (targetState.audioUrl) URL.revokeObjectURL(targetState.audioUrl);
         targetState.audioUrl = URL.createObjectURL(blob);
+        targetState.recDurationSec = Math.max(1, Math.round((Date.now() - targetState.recStartMs) / 1000));
         targetState.recording = false;
+        targetState.revealed = true;
         stopTimer();
         rerenderFn();
       };
       targetState.recording = true;
       activeMediaRecorder.start();
+      startSpeechRecognizer(txt => { targetState.transcript = txt; });
       if (onRecordStart) onRecordStart();
       rerenderFn();
     });
@@ -2481,6 +2617,7 @@ Sora: In-person seminars are much better because spontaneous discussions after t
   function stopInterviewFlow() {
     ivAbortFlag = true;
     stopTimer();
+    stopSpeechRecognizer();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     stopActiveRecording();
     if (ivStream) {
@@ -2500,6 +2637,8 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     ivState.sec = 45;
     ivState.done = false;
     ivState.recordings = [null, null, null, null];
+    ivState.transcripts = ["", "", "", ""];
+    ivState.durations = [0, 0, 0, 0];
   }
 
   // ===== RENDER LISTENING / SPEAKING STUDY =====
@@ -2618,6 +2757,7 @@ Sora: In-person seminars are much better because spontaneous discussions after t
             ${lrState.audioUrl ? `<div style="margin-bottom:12px;"><div class="muted" style="margin-bottom:4px;">自分の復唱を聞き直す：</div><audio controls src="${lrState.audioUrl}" style="width:100%;height:38px;"></audio></div>` : ""}
 
             ${lrState.revealed ? `
+              ${lrState.audioUrl ? buildLrFeedbackHtml(item.text, lrState.transcript, lrState.recDurationSec, item.focus) : ""}
               <div class="model-box" style="font-family:inherit;margin-bottom:12px;">
                 <div style="font-size:1.05rem;font-weight:700;color:var(--text);">${item.text}</div>
                 <div class="muted" style="margin-top:6px;">⚠️ 落ちやすい箇所：<strong>${item.focus}</strong></div>
@@ -2737,12 +2877,16 @@ Sora: In-person seminars are much better because spontaneous discussions after t
       ivState.speakingPrompt = false;
       playBeep(880, 120);
       activeAudioChunks = [];
+      const startedAt = Date.now();
+      ivState.transcripts[currentIdx] = "";
       activeMediaRecorder = new MediaRecorder(ivStream);
       activeMediaRecorder.ondataavailable = e => { if (e.data.size > 0) activeAudioChunks.push(e.data); };
       activeMediaRecorder.onstop = () => {
         stopTimer();
+        stopSpeechRecognizer();
         const blob = new Blob(activeAudioChunks, { type: activeMediaRecorder.mimeType || "audio/webm" });
         ivState.recordings[currentIdx] = URL.createObjectURL(blob);
+        ivState.durations[currentIdx] = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
         ivState.recording = false;
         if (ivAbortFlag) {
           renderInterviewTrainer(info);
@@ -2753,6 +2897,7 @@ Sora: In-person seminars are much better because spontaneous discussions after t
       };
       ivState.recording = true;
       activeMediaRecorder.start();
+      startSpeechRecognizer(txt => { ivState.transcripts[currentIdx] = txt; });
       renderInterviewTrainer(info);
 
       timerInterval = setInterval(() => {
@@ -2792,16 +2937,20 @@ Sora: In-person seminars are much better because spontaneous discussions after t
 
           ${ivState.done ? `
             <div style="text-align:center;margin-bottom:14px;">
-              <span class="badge badge-green">4問すべて完了！</span>
-              <p class="muted" style="margin:6px 0 0;">各質問の録音を聞き直して、直接答えられたか確認できます。</p>
+              <span class="badge badge-green">4問すべて完了・フィードバック表示中</span>
+              <p class="muted" style="margin:6px 0 0;">各質問の録音再生と自動フィードバックを確認できます。</p>
             </div>
             ${ivState.questions.map((qq, i) => `
               <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
                 <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">Q${i + 1}. ${qq}</div>
                 ${ivState.recordings[i] ? `<audio controls src="${ivState.recordings[i]}" style="width:100%;height:36px;"></audio>` : `<span class="muted">（録音なし）</span>`}
+                ${buildInterviewFeedbackHtml(ivState.transcripts[i], ivState.durations[i])}
               </div>
             `).join("")}
-            <button class="btn btn-primary" id="iv-restart-new" type="button" style="width:100%;padding:12px;">▶ 新しい4問でスタート</button>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-green" id="iv-copy-ai-review" type="button" style="width:100%;padding:11px;">📋 4問の結果をコピーしてAIに詳細添削してもらう</button>
+              <button class="btn btn-primary" id="iv-restart-new" type="button" style="width:100%;padding:12px;">▶ 新しい4問でスタート</button>
+            </div>
           ` : ivState.running ? `
             <div class="fc-top">
               <span class="badge">質問 ${ivState.idx + 1} / 4</span>
@@ -2849,6 +2998,15 @@ Sora: In-person seminars are much better because spontaneous discussions after t
 
     const abortBtn = document.getElementById("iv-abort");
     if (abortBtn) abortBtn.addEventListener("click", () => { stopInterviewFlow(); renderInterviewTrainer(info); });
+
+    const copyAiBtn = document.getElementById("iv-copy-ai-review");
+    if (copyAiBtn) {
+      copyAiBtn.addEventListener("click", () => {
+        const txt = `【TOEFL iBT Take an Interview 4問の回答添削依頼】\n質問への直接回答・文法ミス・より自然な言い換えを1問ずつ簡潔にフィードバックしてください。\n\n` +
+          ivState.questions.map((qq, i) => `Q${i + 1}: ${qq}\n発話時間: ${ivState.durations[i]}秒\n回答書き起こし: ${ivState.transcripts[i] || "(音声のみ／テキスト未取得)"}`).join("\n\n");
+        navigator.clipboard.writeText(txt).then(() => showToast("AI添削用にコピーしました！"));
+      });
+    }
 
     const restartBtn = document.getElementById("iv-restart-new");
     if (restartBtn) restartBtn.addEventListener("click", () => { initInterviewSession(); startFullInterviewFlow(info); });
