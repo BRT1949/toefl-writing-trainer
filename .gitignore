@@ -1,0 +1,4 @@
+# index.html と .gitignore 以外はすべて無視（個人情報やメモの誤混入防止）
+*
+!.gitignore
+!index.html
