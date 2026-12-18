@@ -2315,9 +2315,14 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     idx: 0,
     sec: 45,
     accent: "random",
+    running: false,
+    speakingPrompt: false,
     recording: false,
-    audioUrl: null
+    done: false,
+    recordings: [null, null, null, null]
   };
+  let ivStream = null;
+  let ivAbortFlag = false;
 
   let activeMediaRecorder = null;
   let activeAudioChunks = [];
@@ -2473,12 +2478,28 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     lrState.audioUrl = null;
   }
 
-  function initInterviewSession() {
+  function stopInterviewFlow() {
+    ivAbortFlag = true;
     stopTimer();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopActiveRecording();
+    if (ivStream) {
+      ivStream.getTracks().forEach(t => t.stop());
+      ivStream = null;
+    }
+    ivState.running = false;
+    ivState.speakingPrompt = false;
+    ivState.recording = false;
+  }
+
+  function initInterviewSession() {
+    stopInterviewFlow();
+    ivState.recordings.forEach(url => { if (url) URL.revokeObjectURL(url); });
     ivState.questions = shuffle(INTERVIEW_QUESTIONS).slice(0, 4);
     ivState.idx = 0;
     ivState.sec = 45;
-    ivState.audioUrl = null;
+    ivState.done = false;
+    ivState.recordings = [null, null, null, null];
   }
 
   // ===== RENDER LISTENING / SPEAKING STUDY =====
@@ -2667,9 +2688,91 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     }
   }
 
+  async function startFullInterviewFlow(info) {
+    stopInterviewFlow();
+    ivAbortFlag = false;
+    ivState.idx = 0;
+    ivState.done = false;
+    ivState.recordings.forEach(url => { if (url) URL.revokeObjectURL(url); });
+    ivState.recordings = [null, null, null, null];
+    unlockAudioCtx();
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        ivStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch {
+        showToast("マイクを許可すると4問すべて自動録音されます");
+        return;
+      }
+    } else {
+      showToast("この環境では自動録音に未対応です");
+      return;
+    }
+
+    ivState.running = true;
+    runInterviewQuestionStep(info);
+  }
+
+  function runInterviewQuestionStep(info) {
+    if (ivAbortFlag) return;
+    if (ivState.idx >= ivState.questions.length) {
+      if (ivStream) { ivStream.getTracks().forEach(t => t.stop()); ivStream = null; }
+      ivState.running = false;
+      ivState.speakingPrompt = false;
+      ivState.recording = false;
+      ivState.done = true;
+      renderInterviewTrainer(info);
+      return;
+    }
+
+    const q = ivState.questions[ivState.idx];
+    const currentIdx = ivState.idx;
+    ivState.sec = 45;
+    ivState.speakingPrompt = true;
+    ivState.recording = false;
+    renderInterviewTrainer(info);
+
+    speakWithAccent(q, ivState.accent, 1.0, () => {
+      if (ivAbortFlag) return;
+      ivState.speakingPrompt = false;
+      playBeep(880, 120);
+      activeAudioChunks = [];
+      activeMediaRecorder = new MediaRecorder(ivStream);
+      activeMediaRecorder.ondataavailable = e => { if (e.data.size > 0) activeAudioChunks.push(e.data); };
+      activeMediaRecorder.onstop = () => {
+        stopTimer();
+        const blob = new Blob(activeAudioChunks, { type: activeMediaRecorder.mimeType || "audio/webm" });
+        ivState.recordings[currentIdx] = URL.createObjectURL(blob);
+        ivState.recording = false;
+        if (ivAbortFlag) {
+          renderInterviewTrainer(info);
+          return;
+        }
+        ivState.idx += 1;
+        setTimeout(() => runInterviewQuestionStep(info), 500);
+      };
+      ivState.recording = true;
+      activeMediaRecorder.start();
+      renderInterviewTrainer(info);
+
+      timerInterval = setInterval(() => {
+        ivState.sec -= 1;
+        const el = document.getElementById("iv-timer");
+        if (el) {
+          el.textContent = formatTime(ivState.sec);
+          el.classList.toggle("warning", ivState.sec <= 10 && ivState.sec > 0);
+        }
+        if (ivState.sec <= 0 && ivState.recording) {
+          playBeep(660, 180);
+          stopActiveRecording();
+        }
+      }, 1000);
+    });
+  }
+
   function renderInterviewTrainer(info) {
     const fmt = info.format;
-    const q = ivState.questions[ivState.idx];
+    const q = ivState.questions[ivState.idx] || ivState.questions[0];
 
     appRoot.innerHTML = `
       <div class="study-header">
@@ -2683,78 +2786,72 @@ Sora: In-person seminars are much better because spontaneous discussions after t
       <div class="grid-2">
         <div class="card">
           <h2>
-            <span>🤖 Gemini Live 用・模擬面接プロンプト</span>
-            <button class="btn btn-sm btn-green" id="iv-copy-gemini" type="button">📋 コピー</button>
+            <span>⏱️ アプリ単体・4問通し模擬面接</span>
+            <button class="btn btn-sm" id="iv-new-4" type="button">🎲 新しい4問</button>
           </h2>
-          <p class="muted" style="margin-top:-6px;margin-bottom:10px;">このままコピーして Gemini アプリ（Live）に渡すか、そのまま読み上げれば本番形式の4問面接が始まります。</p>
-          <div class="prompt-text" style="font-size:0.86rem;">${GEMINI_LIVE_PROMPTS["take-an-interview"]}</div>
-          <p class="muted" style="margin:0;">💡 声質やアクセント（米・英・豪）を変えたいときは、Gemini アプリ右上のプロフィール → 設定 →「Gemini の音声」から切り替えられます。</p>
+
+          ${ivState.done ? `
+            <div style="text-align:center;margin-bottom:14px;">
+              <span class="badge badge-green">4問すべて完了！</span>
+              <p class="muted" style="margin:6px 0 0;">各質問の録音を聞き直して、直接答えられたか確認できます。</p>
+            </div>
+            ${ivState.questions.map((qq, i) => `
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+                <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">Q${i + 1}. ${qq}</div>
+                ${ivState.recordings[i] ? `<audio controls src="${ivState.recordings[i]}" style="width:100%;height:36px;"></audio>` : `<span class="muted">（録音なし）</span>`}
+              </div>
+            `).join("")}
+            <button class="btn btn-primary" id="iv-restart-new" type="button" style="width:100%;padding:12px;">▶ 新しい4問でスタート</button>
+          ` : ivState.running ? `
+            <div class="fc-top">
+              <span class="badge">質問 ${ivState.idx + 1} / 4</span>
+              <span class="muted">${ivState.speakingPrompt ? '🔊 質問を聞いています...' : '🔴 回答中（話し終えたら「次へ」可）'}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.round((ivState.idx / 4) * 100)}%;"></div></div>
+            <div class="bs-context" style="font-size:0.98rem;font-weight:600;">${q}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div class="timer-display" id="iv-timer">${formatTime(ivState.sec)}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${ivState.recording ? `<button class="btn btn-primary" id="iv-finish-q" type="button">${ivState.idx < 3 ? '話し終えた → 次の質問へ' : '話し終えた → 完了'}</button>` : ""}
+                <button class="btn btn-sm" id="iv-abort" type="button">⏹ 中断</button>
+              </div>
+            </div>
+          ` : `
+            <p class="muted" style="margin-top:-4px;margin-bottom:12px;">スタートを押すと、<strong>質問1〜4の読み上げ → ピッ → 45秒自動録音</strong>がノンストップで進みます（最後に4本まとめて聞き直せます）。</p>
+            <button class="btn btn-primary" id="iv-start-all" type="button" style="width:100%;padding:14px;font-size:0.98rem;">▶ 4問通しスタート（自動進行）</button>
+          `}
         </div>
 
         <div class="card">
           <h2>
-            <span>⏱️ アプリ単体・4問即興練習（${ivState.idx + 1} / 4）</span>
-            <button class="btn btn-sm" id="iv-new-4" type="button">🎲 新しい4問</button>
+            <span>🤖 Gemini Live 用・模擬面接プロンプト</span>
+            <button class="btn btn-sm btn-green" id="iv-copy-gemini" type="button">📋 コピー</button>
           </h2>
-          <div class="bs-context" style="font-size:0.98rem;font-weight:600;">${q}</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <div class="timer-display" id="iv-timer">${formatTime(ivState.sec)}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${ivState.recording ? `
-                <button class="btn btn-red-sheet active btn-sm" id="iv-auto" type="button">🔴 録音中（タップで停止）</button>
-              ` : ivState.speakingPrompt ? `
-                <button class="btn btn-primary btn-sm" id="iv-auto" type="button" disabled style="opacity:0.8;">🔊 質問再生中...</button>
-              ` : `
-                <button class="btn btn-primary btn-sm" id="iv-auto" type="button">▶ 本番モード（再生→即45秒録音）</button>
-                <button class="btn btn-sm" id="iv-speak-q" type="button">🔊 質問のみ</button>
-              `}
-            </div>
-          </div>
-          ${ivState.audioUrl ? `<audio controls src="${ivState.audioUrl}" style="width:100%;height:38px;margin-bottom:12px;"></audio>` : ""}
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <button class="btn btn-sm" id="iv-prev" type="button" ${ivState.idx === 0 ? 'disabled style="opacity:0.4;"' : ''}>← 前の質問</button>
-            <button class="btn btn-primary btn-sm" id="iv-next" type="button">${ivState.idx < 3 ? '次の質問へ →' : '新しい4問セットへ'}</button>
-          </div>
+          <p class="muted" style="margin-top:-6px;margin-bottom:10px;">AIからのフィードバックまで欲しいときは、これをコピーして Gemini アプリ（Live）に渡してください。</p>
+          <div class="prompt-text" style="font-size:0.86rem;">${GEMINI_LIVE_PROMPTS["take-an-interview"]}</div>
+          <p class="muted" style="margin:0;">💡 声質やアクセント（米・英・豪）は、Gemini アプリ右上のプロフィール → 設定 →「Gemini の音声」から変更できます。</p>
         </div>
       </div>
     `;
 
-    document.getElementById("btn-back").addEventListener("click", () => { stopTimer(); state.activeFormat = null; render(); });
+    document.getElementById("btn-back").addEventListener("click", () => { stopInterviewFlow(); state.activeFormat = null; render(); });
     document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
     document.getElementById("iv-copy-gemini").addEventListener("click", () => {
       navigator.clipboard.writeText(GEMINI_LIVE_PROMPTS["take-an-interview"]).then(() => showToast("Gemini Live用プロンプトをコピーしました！"));
     });
     document.getElementById("iv-new-4").addEventListener("click", () => { initInterviewSession(); renderInterviewTrainer(info); });
-    document.getElementById("iv-auto").addEventListener("click", () => {
-      if (ivState.recording) { stopActiveRecording(); return; }
-      stopTimer();
-      ivState.sec = 45;
-      startListenThenAutoRecord(q, "random", 1.0, ivState, () => renderInterviewTrainer(info), () => {
-        timerInterval = setInterval(() => {
-          ivState.sec -= 1;
-          const el = document.getElementById("iv-timer");
-          if (el) {
-            el.textContent = formatTime(ivState.sec);
-            el.classList.toggle("over", ivState.sec < 0);
-          }
-          if (ivState.sec <= 0 && ivState.recording) {
-            playBeep(660, 180);
-            stopActiveRecording();
-          }
-        }, 1000);
-      });
-    });
-    const ivSpeakOnly = document.getElementById("iv-speak-q");
-    if (ivSpeakOnly) ivSpeakOnly.addEventListener("click", () => speakWithAccent(q, "random", 1.0));
-    document.getElementById("iv-prev").addEventListener("click", () => {
-      if (ivState.idx > 0) { stopTimer(); ivState.idx -= 1; ivState.sec = 45; ivState.audioUrl = null; renderInterviewTrainer(info); }
-    });
-    document.getElementById("iv-next").addEventListener("click", () => {
-      stopTimer();
-      if (ivState.idx < 3) { ivState.idx += 1; ivState.sec = 45; ivState.audioUrl = null; }
-      else initInterviewSession();
-      renderInterviewTrainer(info);
-    });
+
+    const startAllBtn = document.getElementById("iv-start-all");
+    if (startAllBtn) startAllBtn.addEventListener("click", () => startFullInterviewFlow(info));
+
+    const finishQBtn = document.getElementById("iv-finish-q");
+    if (finishQBtn) finishQBtn.addEventListener("click", () => { playBeep(660, 120); stopActiveRecording(); });
+
+    const abortBtn = document.getElementById("iv-abort");
+    if (abortBtn) abortBtn.addEventListener("click", () => { stopInterviewFlow(); renderInterviewTrainer(info); });
+
+    const restartBtn = document.getElementById("iv-restart-new");
+    if (restartBtn) restartBtn.addEventListener("click", () => { initInterviewSession(); startFullInterviewFlow(info); });
   }
 
   // Keyboard shortcuts for flashcards
