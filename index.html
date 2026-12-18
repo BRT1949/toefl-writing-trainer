@@ -1021,92 +1021,43 @@
     ]
   };
 
-  // ===== BUILD A SENTENCE INTERACTIVE SCRAMBLE QUIZ (SLIGHTLY TRICKY) =====
+  // ===== BUILD A SENTENCE INTERACTIVE QUIZ (35 TRICKY ITEMS) =====
   const BUILD_SENTENCE_QUIZ = [
-    {
-      id: "bsq1",
-      speaker: "Classmate: Are we still meeting in Room 302 for the seminar?",
-      chunks: ["Do you", "happen to know", "whether", "the seminar", "has already", "been moved?"],
-      answer: "Do you happen to know whether the seminar has already been moved?",
-      note: "間接疑問文（whether + S + V）＋現在完了受動態（has already been moved）の語順。"
-    },
-    {
-      id: "bsq2",
-      speaker: "Advisor: Why are you leaving the library so early today?",
-      chunks: ["Had I known", "about the", "schedule change,", "I would have", "left", "even earlier."],
-      answer: "Had I known about the schedule change, I would have left even earlier.",
-      note: "仮定法過去完了の if 省略倒置（Had I known ...）＋ would have left。"
-    },
-    {
-      id: "bsq3",
-      speaker: "Friend: How was Professor Patel's guest lecture yesterday?",
-      chunks: ["Not only", "did the lecture", "cover the theory,", "but it also", "showed", "real data."],
-      answer: "Not only did the lecture cover the theory, but it also showed real data.",
-      note: "文頭の Not only に続く倒置（did the lecture cover）が最頻出トラップ。"
-    },
-    {
-      id: "bsq4",
-      speaker: "Lab mate: You look exhausted. Did the setup go smoothly?",
-      chunks: ["It took us", "much longer", "than expected", "to calibrate", "the new", "detector."],
-      answer: "It took us much longer than expected to calibrate the new detector.",
-      note: "It took + 人 + 比較表現（much longer than expected）+ to不定詞。"
-    },
-    {
-      id: "bsq5",
-      speaker: "Student: Do I need to submit the internship form this week?",
-      chunks: ["The sooner", "you submit", "your application,", "the better", "your chances", "will be."],
-      answer: "The sooner you submit your application, the better your chances will be.",
-      note: "The 比較級 S V, the 比較級 S V。後半は your chances will be。"
-    },
-    {
-      id: "bsq6",
-      speaker: "Coordinator: The projector in Hall B was flickering this morning.",
-      chunks: ["Could you", "have someone", "check whether", "the projector", "is working", "properly?"],
-      answer: "Could you have someone check whether the projector is working properly?",
-      note: "使役動詞 have + someone + 原形（check）＋ whether 節の平叙文語順。"
-    },
-    {
-      id: "bsq7",
-      speaker: "Peer: Where did you run the low-temperature measurements?",
-      chunks: ["The lab", "in which", "we conducted", "the measurements", "is being", "renovated."],
-      answer: "The lab in which we conducted the measurements is being renovated.",
-      note: "前置詞＋関係代名詞（in which）で作る長い主語ブロック＋進行受動態 is being renovated。"
-    },
-    {
-      id: "bsq8",
-      speaker: "Classmate: Did Maya send you the slides from her presentation?",
-      chunks: ["She must have", "forgotten", "to attach", "the slides", "to her", "message."],
-      answer: "She must have forgotten to attach the slides to her message.",
-      note: "must have + 過去分詞（〜したに違いない）＋ forget to V ＋ attach A to B。"
-    },
-    {
-      id: "bsq9",
-      speaker: "Professor: What stood out to you during the group competition?",
-      chunks: ["What surprised", "me most", "was how quickly", "the students", "solved", "the problem."],
-      answer: "What surprised me most was how quickly the students solved the problem.",
-      note: "What節主語（What surprised me most）＋ was ＋ how quickly + S + V。"
-    },
-    {
-      id: "bsq10",
-      speaker: "Friend: Is the coding workshop open to undergraduate students?",
-      chunks: ["Anyone", "interested in", "joining", "the workshop", "should register", "by Friday."],
-      answer: "Anyone interested in joining the workshop should register by Friday.",
-      note: "Anyone + 後置修飾（interested in joining ...）＋ 助動詞 should register。"
-    },
-    {
-      id: "bsq11",
-      speaker: "TA: Why wasn't the final report uploaded before midnight?",
-      chunks: ["We could have", "finished", "the report sooner", "if the server", "had not", "crashed."],
-      answer: "We could have finished the report sooner if the server had not crashed.",
-      note: "仮定法過去完了（could have finished ... if S had not crashed）。"
-    },
-    {
-      id: "bsq12",
-      speaker: "Colleague: Did you get a chance to read that review paper?",
-      chunks: ["The article", "you recommended", "last week", "turned out", "to be", "very useful."],
-      answer: "The article you recommended last week turned out to be very useful.",
-      note: "関係代名詞省略の長い主語（The article you recommended last week）＋ turned out to be。"
-    }
+    { id: "bsq1", speaker: "Classmate: Are we still meeting in Room 302 for the seminar?", chunks: ["Do you", "happen", "to know", "whether", "the seminar", "has already", "been", "moved?"], answer: "Do you happen to know whether the seminar has already been moved?", note: "間接疑問文（whether + S + V）＋現在完了受動態（has already been moved）。" },
+    { id: "bsq2", speaker: "Advisor: Why are you leaving the library so early today?", chunks: ["Had", "I known", "about", "the schedule change,", "I would", "have left", "even", "earlier."], answer: "Had I known about the schedule change, I would have left even earlier.", note: "仮定法過去完了の if 省略倒置（Had I known ...）＋ would have left。" },
+    { id: "bsq3", speaker: "Friend: How was Professor Patel's guest lecture yesterday?", chunks: ["Not only", "did", "the lecture", "cover", "the theory,", "but it", "also showed", "real data."], answer: "Not only did the lecture cover the theory, but it also showed real data.", note: "文頭の Not only に続く倒置（did + S + 動詞原形）。" },
+    { id: "bsq4", speaker: "Lab mate: You look exhausted. Did the setup go smoothly?", chunks: ["It took", "us", "much longer", "than", "expected", "to calibrate", "the new", "detector."], answer: "It took us much longer than expected to calibrate the new detector.", note: "It took + 人 + 比較表現（much longer than expected）+ to不定詞。" },
+    { id: "bsq5", speaker: "Student: Do I need to submit the internship form this week?", chunks: ["The sooner", "you", "submit", "your application,", "the better", "your chances", "will", "be."], answer: "The sooner you submit your application, the better your chances will be.", note: "The 比較級 S V, the 比較級 S V。後半は your chances will be。" },
+    { id: "bsq6", speaker: "Coordinator: The projector in Hall B was flickering this morning.", chunks: ["Could you", "have", "someone", "check", "whether", "the projector", "is working", "properly?"], answer: "Could you have someone check whether the projector is working properly?", note: "使役動詞 have + someone + 原形（check）＋ whether 節の平叙文語順。" },
+    { id: "bsq7", speaker: "Peer: Where did you run the low-temperature measurements?", chunks: ["The lab", "in which", "we", "conducted", "the measurements", "is", "being", "renovated."], answer: "The lab in which we conducted the measurements is being renovated.", note: "前置詞＋関係代名詞（in which）の長い主語＋進行受動態 is being renovated。" },
+    { id: "bsq8", speaker: "Classmate: Did Maya send you the slides from her presentation?", chunks: ["She", "must", "have forgotten", "to attach", "the slides", "to", "her", "message."], answer: "She must have forgotten to attach the slides to her message.", note: "must have + 過去分詞 ＋ forget to V ＋ attach A to B。" },
+    { id: "bsq9", speaker: "Professor: What stood out to you during the group competition?", chunks: ["What", "surprised", "me most", "was", "how quickly", "the students", "solved", "the problem."], answer: "What surprised me most was how quickly the students solved the problem.", note: "What節主語 ＋ was ＋ how quickly + S + V。" },
+    { id: "bsq10", speaker: "Friend: Is the coding workshop open to undergraduate students?", chunks: ["Anyone", "interested", "in joining", "the workshop", "should", "register", "by", "Friday."], answer: "Anyone interested in joining the workshop should register by Friday.", note: "Anyone + 後置修飾（interested in joining ...）＋ should register。" },
+    { id: "bsq11", speaker: "TA: Why wasn't the final report uploaded before midnight?", chunks: ["We", "could have", "finished", "the report", "sooner", "if", "the server", "had not crashed."], answer: "We could have finished the report sooner if the server had not crashed.", note: "仮定法過去完了（could have finished ... if S had not crashed）。" },
+    { id: "bsq12", speaker: "Colleague: Did you get a chance to read that review paper?", chunks: ["The article", "you", "recommended", "last week", "turned", "out", "to be", "very useful."], answer: "The article you recommended last week turned out to be very useful.", note: "関係代名詞省略の長い主語 ＋ turned out to be。" },
+    { id: "bsq13", speaker: "Student: Have you ever seen an experiment fail like that before?", chunks: ["Rarely", "have", "I", "seen", "a dataset", "so", "difficult", "to interpret."], answer: "Rarely have I seen a dataset so difficult to interpret.", note: "準否定語 Rarely の文頭倒置（have I seen）＋名詞の後置修飾 so difficult to V。" },
+    { id: "bsq14", speaker: "Lab mate: When did you notice the calibration error?", chunks: ["Only", "after", "reviewing", "the raw data", "did", "we realize", "something", "was wrong."], answer: "Only after reviewing the raw data did we realize something was wrong.", note: "Only after ... が文頭に来ると主節が倒置（did we realize）。" },
+    { id: "bsq15", speaker: "Friend: Did you expect the talk to be so crowded?", chunks: ["Little", "did", "I know", "that", "half", "the department", "would", "show up."], answer: "Little did I know that half the department would show up.", note: "Little did I know that ...（〜とは夢にも思わなかった）の倒置構文。" },
+    { id: "bsq16", speaker: "Advisor: What did the committee say about your draft proposal?", chunks: ["They", "recommended", "that", "the methodology", "section", "be", "revised", "significantly."], answer: "They recommended that the methodology section be revised significantly.", note: "提案動詞 recommend that + S + 動詞原形（受動態なので be revised）。" },
+    { id: "bsq17", speaker: "TA: Should we back up the simulation outputs before updating?", chunks: ["It is", "essential", "that", "all raw files", "be", "backed up", "before", "the update."], answer: "It is essential that all raw files be backed up before the update.", note: "It is essential that + S + 原形（be backed up）。" },
+    { id: "bsq18", speaker: "Peer: Why did the review take so long to come back?", chunks: ["The criteria", "on which", "the decision", "was", "based", "were", "never", "explained."], answer: "The criteria on which the decision was based were never explained.", note: "criteria（複数形）＋ on which S was based ＋ 複数動詞 were。" },
+    { id: "bsq19", speaker: "Friend: Who was that researcher you introduced me to?", chunks: ["She is", "the colleague", "with whom", "I", "coauthored", "our", "most recent", "paper."], answer: "She is the colleague with whom I coauthored our most recent paper.", note: "前置詞＋関係代名詞（with whom）の語順。" },
+    { id: "bsq20", speaker: "Classmate: When did the registration portal finally reopen?", chunks: ["It was", "not until", "late", "Thursday night", "that", "the website", "started", "working again."], answer: "It was not until late Thursday night that the website started working again.", note: "It was not until A that B（Aになって初めてBした）の強調構文。" },
+    { id: "bsq21", speaker: "Advisor: Would you have been able to finish without the cluster?", chunks: ["Were", "it not", "for", "the shared cluster,", "the calculation", "would", "take", "weeks."], answer: "Were it not for the shared cluster, the calculation would take weeks.", note: "If it were not for ... の倒置形（Were it not for ...）。" },
+    { id: "bsq22", speaker: "Lab mate: What if I run into trouble installing the library?", chunks: ["Should", "you", "happen", "to need", "any help,", "feel free", "to send", "me a message."], answer: "Should you happen to need any help, feel free to send me a message.", note: "If you should happen to ... の倒置形（Should you happen to need ...）。" },
+    { id: "bsq23", speaker: "Friend: Did the power outage happen right after you saved?", chunks: ["No sooner", "had", "I saved", "the file", "than", "the screen", "went", "completely blank."], answer: "No sooner had I saved the file than the screen went completely blank.", note: "No sooner had S p.p. than ...（〜するやいなや…）の倒置＋than。" },
+    { id: "bsq24", speaker: "Student: How hard was the midterm compared to the homework?", chunks: ["The exam", "turned out", "to be", "far more", "complicated", "than", "we had", "anticipated."], answer: "The exam turned out to be far more complicated than we had anticipated.", note: "turned out to be ＋ far more ... than + 過去完了（we had anticipated）。" },
+    { id: "bsq25", speaker: "Colleague: Why did the shipping take so long?", chunks: ["The package", "must", "have been", "delayed", "because of", "the severe", "winter", "storm."], answer: "The package must have been delayed because of the severe winter storm.", note: "助動詞＋完了受動態（must have been delayed）。" },
+    { id: "bsq26", speaker: "TA: Could that measurement error have been prevented?", chunks: ["The mistake", "could", "easily", "have been", "avoided", "with", "a quick", "double-check."], answer: "The mistake could easily have been avoided with a quick double-check.", note: "could + 副詞（easily）+ have been + 過去分詞（avoided）。" },
+    { id: "bsq27", speaker: "Friend: Why didn't you finish the analysis in the café?", chunks: ["The noise", "made", "it", "impossible", "for me", "to focus", "on", "the equations."], answer: "The noise made it impossible for me to focus on the equations.", note: "形式目的語 it（make it + 形容詞 + for 人 + to V）。" },
+    { id: "bsq28", speaker: "Lab mate: Did you figure out which cable was loose?", chunks: ["I found", "it", "surprisingly", "difficult", "to tell", "whether", "the sensor", "was connected."], answer: "I found it surprisingly difficult to tell whether the sensor was connected.", note: "find it + 副詞 + 形容詞 + to tell whether S V。" },
+    { id: "bsq29", speaker: "Classmate: Are you comfortable working late shifts in the lab?", chunks: ["I am", "still", "not used", "to working", "overnight", "during", "beamtime", "runs."], answer: "I am still not used to working overnight during beamtime runs.", note: "be not used to + 動名詞（-ing）。used to V との混同トラップ。" },
+    { id: "bsq30", speaker: "Friend: Do you regret going to that conference in person?", chunks: ["Honestly,", "I would", "rather", "have attended", "the sessions", "online", "from", "my office."], answer: "Honestly, I would rather have attended the sessions online from my office.", note: "would rather have + 過去分詞（〜した方がよかったのに）。" },
+    { id: "bsq31", speaker: "Advisor: Did the extra smoothing step improve the fit?", chunks: ["No matter", "how", "carefully", "we", "tuned", "the parameters,", "the noise", "remained."], answer: "No matter how carefully we tuned the parameters, the noise remained.", note: "No matter how + 副詞（carefully）+ S + V。" },
+    { id: "bsq32", speaker: "Student: Do we still have to attend if our poster isn't selected?", chunks: ["Attendance", "is required", "regardless", "of", "whether", "or not", "you", "are presenting."], answer: "Attendance is required regardless of whether or not you are presenting.", note: "regardless of whether or not + S + V。" },
+    { id: "bsq33", speaker: "Peer: Who won the best poster award yesterday?", chunks: ["It was", "the student", "whose", "presentation", "you", "were", "talking", "about."], answer: "It was the student whose presentation you were talking about.", note: "所有格関係代名詞 whose + 名詞 ＋ S V about。" },
+    { id: "bsq34", speaker: "Friend: Why didn't you fix the broken laptop yourself?", chunks: ["I decided", "to have", "my laptop", "repaired", "at", "the campus", "service", "center."], answer: "I decided to have my laptop repaired at the campus service center.", note: "have + 物 + 過去分詞（repaired：修理してもらう）。" },
+    { id: "bsq35", speaker: "TA: Did you have enough time to review all the chapters?", chunks: ["There was", "not", "nearly", "enough", "time", "to go", "through", "every chapter."], answer: "There was not nearly enough time to go through every chapter.", note: "not nearly enough + 名詞 + to V（まったく十分な〜がない）。" }
   ];
 
   // ===== BLUEPRINTS & MODEL ANSWERS =====
@@ -1479,12 +1430,14 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     if (!info) return;
     state.section = info.secKey;
     state.activeFormat = formatId;
-    state.studyTab = "drill";
+    state.studyTab = formatId === "build-sentence" ? "practice" : "drill";
     state.selectedCategory = "ALL";
     state.redSheetOn = false;
     state.practicePromptIdx = 0;
     updateTopNavUI();
-    if (PHRASE_BANKS[formatId]) {
+    if (formatId === "build-sentence") {
+      initBuildSentenceSprint("random");
+    } else if (PHRASE_BANKS[formatId]) {
       initRandomFlashcards(formatId);
     }
     render();
@@ -1565,7 +1518,30 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     const info = findFormat(state.activeFormat);
     const fmt = info.format;
     const isBuildSentence = fmt.id === "build-sentence";
-    const hasPractice = Boolean(PROMPTS[fmt.id]) || isBuildSentence;
+
+    if (isBuildSentence) {
+      appRoot.innerHTML = `
+        <div class="study-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="back-btn" id="btn-back" type="button">← ${info.sec.title}一覧へ</button>
+            <strong style="font-size:1.02rem;">${fmt.name}</strong>
+            <button class="btn btn-sm" id="btn-inline-detail" type="button">📄 詳細・公式ソース</button>
+          </div>
+          <span class="muted">全${BUILD_SENTENCE_QUIZ.length}問プールからランダム5問 ／ ミス自動記録</span>
+        </div>
+        <div id="study-content"></div>
+      `;
+      document.getElementById("btn-back").addEventListener("click", () => {
+        stopTimer();
+        state.activeFormat = null;
+        render();
+      });
+      document.getElementById("btn-inline-detail").addEventListener("click", () => openDetailModal(fmt.id));
+      renderBuildSentenceQuiz(document.getElementById("study-content"));
+      return;
+    }
+
+    const hasPractice = Boolean(PROMPTS[fmt.id]);
 
     appRoot.innerHTML = `
       <div class="study-header">
@@ -1577,8 +1553,8 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         <div class="subtabs" id="study-mode-tabs">
           <button class="pill-btn ${state.studyTab === 'drill' ? 'active' : ''}" data-mtab="drill">📖 ドリル・一覧</button>
           <button class="pill-btn ${state.studyTab === 'flashcards' ? 'active' : ''}" data-mtab="flashcards">🃏 ランダム${state.fcSize}問</button>
-          ${hasPractice ? `<button class="pill-btn ${state.studyTab === 'practice' ? 'active' : ''}" data-mtab="practice">${isBuildSentence ? '⚡ 並べ替え実戦' : '⏱️ 実戦演習'}</button>` : ""}
-          ${Boolean(PROMPTS[fmt.id]) ? `<button class="pill-btn ${state.studyTab === 'history' ? 'active' : ''}" data-mtab="history">🗂️ 履歴</button>` : ""}
+          ${hasPractice ? `<button class="pill-btn ${state.studyTab === 'practice' ? 'active' : ''}" data-mtab="practice">⏱️ 実戦演習</button>` : ""}
+          ${hasPractice ? `<button class="pill-btn ${state.studyTab === 'history' ? 'active' : ''}" data-mtab="history">🗂️ 履歴</button>` : ""}
         </div>
       </div>
       <div id="study-content"></div>
@@ -1596,8 +1572,6 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         state.studyTab = b.dataset.mtab;
         if (state.studyTab === "flashcards") {
           initRandomFlashcards(fmt.id);
-        } else if (state.studyTab === "practice" && isBuildSentence) {
-          initBuildSentenceSprint();
         }
         renderWritingFormatStudy();
       });
@@ -1606,10 +1580,7 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     const contentEl = document.getElementById("study-content");
     if (state.studyTab === "drill") renderDrillContent(contentEl, fmt.id);
     else if (state.studyTab === "flashcards") renderFlashcardContent(contentEl, fmt.id);
-    else if (state.studyTab === "practice") {
-      if (isBuildSentence) renderBuildSentenceQuiz(contentEl);
-      else renderPracticeContent(contentEl, fmt.id);
-    }
+    else if (state.studyTab === "practice") renderPracticeContent(contentEl, fmt.id);
     else if (state.studyTab === "history") renderHistoryContent(contentEl);
   }
 
@@ -1841,30 +1812,42 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     renderFlashcardContent(container, formatId);
   }
 
-  // ===== BUILD A SENTENCE INTERACTIVE SPRINT =====
+  // ===== BUILD A SENTENCE SIMPLE 5-QUESTION RANDOM + MISSED TRACKER =====
+  const BS_MISSED_KEY = "toefl_bs_missed_v1";
+  let bsMissedSet = new Set(JSON.parse(localStorage.getItem(BS_MISSED_KEY) || "[]"));
+  function saveBsMissed() {
+    localStorage.setItem(BS_MISSED_KEY, JSON.stringify([...bsMissedSet]));
+  }
+
   let bsState = {
-    size: 5,
+    mode: "random", // "random" | "missed"
     questions: [],
     idx: 0,
     bank: [],
     placed: [],
     checked: false,
     isCorrect: false,
+    clearedFromMissed: false,
     correctCount: 0,
     totalSec: 0,
     qSec: 0,
     done: false
   };
 
-  function initBuildSentenceSprint(size = bsState.size) {
+  function initBuildSentenceSprint(mode = bsState.mode) {
     stopTimer();
-    bsState.size = size;
-    bsState.questions = shuffle(BUILD_SENTENCE_QUIZ).slice(0, Math.min(size, BUILD_SENTENCE_QUIZ.length));
+    bsState.mode = mode;
+    if (mode === "missed") {
+      const missedList = BUILD_SENTENCE_QUIZ.filter(q => bsMissedSet.has(q.id));
+      bsState.questions = shuffle(missedList).slice(0, 5);
+    } else {
+      bsState.questions = shuffle(BUILD_SENTENCE_QUIZ).slice(0, 5);
+    }
     bsState.idx = 0;
     bsState.correctCount = 0;
     bsState.totalSec = 0;
-    bsState.done = false;
-    loadBsQuestion();
+    bsState.done = bsState.questions.length === 0;
+    if (!bsState.done) loadBsQuestion();
   }
 
   function loadBsQuestion() {
@@ -1875,40 +1858,60 @@ Sora: In-person seminars are much better because spontaneous discussions after t
     bsState.placed = [];
     bsState.checked = false;
     bsState.isCorrect = false;
+    bsState.clearedFromMissed = false;
     bsState.qSec = 0;
     timerInterval = setInterval(() => {
       bsState.qSec += 1;
       const el = document.getElementById("bs-timer");
       if (el) {
-        el.textContent = `経過 ${bsState.qSec}秒（目標 30秒以内）`;
+        el.textContent = `${bsState.qSec}秒（目標30秒）`;
         el.style.color = bsState.qSec > 30 ? "var(--rose)" : "var(--text-muted)";
       }
     }, 1000);
   }
 
   function renderBuildSentenceQuiz(container) {
-    if (!bsState.questions.length) initBuildSentenceSprint();
+    const missedCount = bsMissedSet.size;
     const total = bsState.questions.length;
+
+    const modeBar = `
+      <div class="fc-top">
+        <div class="subtabs" id="bs-mode-pills">
+          <button class="pill-btn ${bsState.mode === 'random' ? 'active' : ''}" data-bmode="random">🎲 ランダム5問</button>
+          <button class="pill-btn ${bsState.mode === 'missed' ? 'active' : ''}" data-bmode="missed">😅 間違えた問題 (${missedCount})</button>
+        </div>
+        ${missedCount > 0 ? `<button class="btn btn-sm" id="bs-clear-missed" type="button">ミス記録を消去</button>` : `<span class="badge badge-green">ミス記録 0問</span>`}
+      </div>
+    `;
 
     if (bsState.done) {
       stopTimer();
       const avg = total ? (bsState.totalSec / total).toFixed(1) : "0.0";
+      const emptyMissed = bsState.mode === "missed" && total === 0;
       container.innerHTML = `
         <div class="bs-wrap">
+          ${modeBar}
           <div class="card" style="text-align:center;padding:28px 20px;">
-            <span class="badge badge-green">スプリント完了</span>
-            <h2 style="justify-content:center;margin-top:10px;font-size:1.25rem;">⚡ ${total}問クリア！</h2>
-            <p style="font-size:1rem;margin:8px 0;">正解：<strong>${bsState.correctCount} / ${total}</strong> 問　｜　平均：<strong>${avg}秒 / 問</strong></p>
-            <p class="muted">1問30秒以内で安定して正答できれば本番でもかなり余裕ができます。</p>
+            ${emptyMissed ? `
+              <h2 style="justify-content:center;font-size:1.15rem;">🎉 間違えた問題はすべて解消しました！</h2>
+              <p class="muted">ランダム5問に戻って新しい問題に挑戦できます。</p>
+            ` : `
+              <span class="badge badge-green">セット完了</span>
+              <h2 style="justify-content:center;margin-top:10px;font-size:1.25rem;">⚡ ${total}問クリア！</h2>
+              <p style="font-size:1rem;margin:8px 0;">正解：<strong>${bsState.correctCount} / ${total}</strong> 問　｜　平均：<strong>${avg}秒 / 問</strong></p>
+              <p class="muted">間違えた問題は自動で記録されています（現在 ${missedCount} 問）。</p>
+            `}
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;">
-              <button class="btn btn-primary" id="bs-again-5" type="button">🔁 次のランダム5問</button>
-              <button class="btn" id="bs-again-all" type="button">🔥 全12問通しでやる</button>
+              <button class="btn btn-primary" id="bs-next-5" type="button">🎲 次のランダム5問</button>
+              ${missedCount > 0 ? `<button class="btn" id="bs-go-missed" type="button">😅 間違えた問題だけ復習 (${missedCount})</button>` : ""}
             </div>
           </div>
         </div>
       `;
-      document.getElementById("bs-again-5").addEventListener("click", () => { initBuildSentenceSprint(5); renderBuildSentenceQuiz(container); });
-      document.getElementById("bs-again-all").addEventListener("click", () => { initBuildSentenceSprint(12); renderBuildSentenceQuiz(container); });
+      bindBsModeBar(container);
+      document.getElementById("bs-next-5").addEventListener("click", () => { initBuildSentenceSprint("random"); renderBuildSentenceQuiz(container); });
+      const goMissed = document.getElementById("bs-go-missed");
+      if (goMissed) goMissed.addEventListener("click", () => { initBuildSentenceSprint("missed"); renderBuildSentenceQuiz(container); });
       return;
     }
 
@@ -1917,30 +1920,23 @@ Sora: In-person seminars are much better because spontaneous discussions after t
 
     container.innerHTML = `
       <div class="bs-wrap">
+        ${modeBar}
         <div class="fc-top">
-          <div class="subtabs" id="bs-size-pills">
-            <button class="pill-btn ${bsState.size === 5 ? 'active' : ''}" data-bsz="5">ランダム5問</button>
-            <button class="pill-btn ${bsState.size === 12 ? 'active' : ''}" data-bsz="12">全12問</button>
-          </div>
-          <span class="muted" id="bs-timer" style="font-weight:700;">経過 ${bsState.qSec}秒（目標 30秒以内）</span>
-        </div>
-        <div class="fc-top">
-          <span class="muted">${bsState.idx + 1} / ${total} 問目（やや難・語順トラップ）</span>
-          <span class="badge badge-green">正解 ${bsState.correctCount}</span>
+          <span class="muted">${bsState.idx + 1} / ${total} 問目</span>
+          <span class="muted" id="bs-timer" style="font-weight:700;">${bsState.qSec}秒（目標30秒）</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${Math.round((bsState.idx / total) * 100)}%;"></div></div>
 
         <div class="card">
           <div class="bs-context">
-            <div class="bs-context-label">会話のきっかけ（1人目の発言）</div>
+            <div class="bs-context-label">会話のきっかけ</div>
             <div>${q.speaker}</div>
           </div>
 
-          <div class="muted" style="margin-bottom:6px;">語句をタップして自然な返答文を組み立ててください（置いた語句をタップで戻せます）</div>
           <div class="bs-answer-zone ${zoneClass}" id="bs-zone">
             ${bsState.placed.length
               ? bsState.placed.map((c, i) => `<button class="bs-chip placed" data-remove="${i}" type="button">${c.text}</button>`).join("")
-              : `<span class="muted">ここに語句が並びます...</span>`}
+              : `<span class="muted">下の語句をタップして並べ替えてください...</span>`}
           </div>
 
           <div class="bs-bank" id="bs-bank">
@@ -1949,40 +1945,36 @@ Sora: In-person seminars are much better because spontaneous discussions after t
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
             <div style="display:flex;gap:8px;">
-              ${!bsState.checked ? `<button class="btn btn-primary" id="bs-check" type="button" ${bsState.bank.length ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>✅ 採点する</button>` : `<button class="btn btn-primary" id="bs-next" type="button">${bsState.idx + 1 < total ? '次の問題へ →' : '結果を見る'}</button>`}
-              ${!bsState.checked ? `<button class="btn" id="bs-clear" type="button">↺ やり直す</button>` : `<button class="btn" id="bs-speak" type="button">🔊 正解を聞く</button>`}
+              ${!bsState.checked ? `<button class="btn btn-primary" id="bs-check" type="button" ${bsState.bank.length ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>✅ 採点</button>` : `<button class="btn btn-primary" id="bs-next" type="button">${bsState.idx + 1 < total ? '次の問題へ →' : '結果を見る'}</button>`}
+              ${!bsState.checked ? `<button class="btn" id="bs-clear" type="button">↺ リセット</button>` : `<button class="btn" id="bs-speak" type="button">🔊 発音</button>`}
             </div>
-            ${!bsState.checked ? `<button class="btn btn-sm" id="bs-skip" type="button">答えを見る</button>` : ""}
+            ${!bsState.checked ? `<button class="btn btn-sm" id="bs-skip" type="button">わからない（答えを見る）</button>` : ""}
           </div>
 
           ${bsState.checked ? `
             <div class="bs-feedback ${bsState.isCorrect ? 'ok' : 'ng'}">
-              <strong>${bsState.isCorrect ? '🎉 正解！（' + bsState.qSec + '秒）' : '😅 不正解（完全一致が必要です）'}</strong>
+              <strong>${bsState.isCorrect ? '🎉 正解！（' + bsState.qSec + '秒）' + (bsState.clearedFromMissed ? ' — ミス記録から解除！' : '') : '😅 不正解（ミス記録に保存しました）'}</strong>
               <div style="margin-top:6px;"><strong>正解：</strong>${q.answer}</div>
-              <div style="margin-top:4px;"><strong>ポイント：</strong>${q.note}</div>
+              <div style="margin-top:4px;">${q.note}</div>
             </div>
           ` : ""}
         </div>
       </div>
     `;
 
-    document.querySelectorAll("#bs-size-pills .pill-btn").forEach(b => {
-      b.addEventListener("click", () => { initBuildSentenceSprint(Number(b.dataset.bsz)); renderBuildSentenceQuiz(container); });
-    });
+    bindBsModeBar(container);
 
     if (!bsState.checked) {
       container.querySelectorAll("[data-pick]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.pick);
-          const [picked] = bsState.bank.splice(idx, 1);
+          const [picked] = bsState.bank.splice(Number(btn.dataset.pick), 1);
           bsState.placed.push(picked);
           renderBuildSentenceQuiz(container);
         });
       });
       container.querySelectorAll("[data-remove]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.remove);
-          const [removed] = bsState.placed.splice(idx, 1);
+          const [removed] = bsState.placed.splice(Number(btn.dataset.remove), 1);
           bsState.bank.push(removed);
           renderBuildSentenceQuiz(container);
         });
@@ -2000,7 +1992,17 @@ Sora: In-person seminars are much better because spontaneous discussions after t
           bsState.totalSec += bsState.qSec;
           const userAns = bsState.placed.map(c => c.text).join(" ");
           bsState.isCorrect = userAns === q.answer;
-          if (bsState.isCorrect) bsState.correctCount += 1;
+          if (bsState.isCorrect) {
+            bsState.correctCount += 1;
+            if (bsMissedSet.has(q.id)) {
+              bsMissedSet.delete(q.id);
+              saveBsMissed();
+              bsState.clearedFromMissed = true;
+            }
+          } else {
+            bsMissedSet.add(q.id);
+            saveBsMissed();
+          }
           renderBuildSentenceQuiz(container);
         });
       }
@@ -2009,6 +2011,8 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         bsState.checked = true;
         bsState.isCorrect = false;
         bsState.totalSec += bsState.qSec;
+        bsMissedSet.add(q.id);
+        saveBsMissed();
         renderBuildSentenceQuiz(container);
       });
     } else {
@@ -2019,6 +2023,26 @@ Sora: In-person seminars are much better because spontaneous discussions after t
         renderBuildSentenceQuiz(container);
       });
       document.getElementById("bs-speak").addEventListener("click", () => speakEnglish(q.answer));
+    }
+  }
+
+  function bindBsModeBar(container) {
+    container.querySelectorAll("#bs-mode-pills .pill-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        initBuildSentenceSprint(b.dataset.bmode);
+        renderBuildSentenceQuiz(container);
+      });
+    });
+    const clearMissedBtn = document.getElementById("bs-clear-missed");
+    if (clearMissedBtn) {
+      clearMissedBtn.addEventListener("click", () => {
+        if (confirm("間違えた問題の記録をすべて消去しますか？")) {
+          bsMissedSet = new Set();
+          saveBsMissed();
+          initBuildSentenceSprint("random");
+          renderBuildSentenceQuiz(container);
+        }
+      });
     }
   }
 
